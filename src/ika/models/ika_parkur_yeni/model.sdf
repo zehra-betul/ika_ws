@@ -1,0 +1,521 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="ika_parkur">
+    <static>true</static>
+    <!-- ZEMIN-->
+    <link name="zemin_link">
+      <static>true</static>
+      <collision name="zemin_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/zemin.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu> <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+
+      <visual name="zemin_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/zemin.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.25 0.18 0.12 1</ambient>
+          <diffuse>0.35 0.25 0.18 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+    
+    <!-- YOL -->
+    <link name="yol_link">
+      <static>true</static>
+      <collision name="yol_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/yol.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.75</mu>
+              <mu2>0.75</mu2>
+            </ode>
+          </friction>
+
+          <contact>
+            <ode>
+              <kp>5e+05</kp>
+              <kd>30.0</kd>
+              <max_vel>0.05</max_vel>
+              <min_depth>0.004</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="yol_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/yol.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- BARIYER -->
+    <link name="bariyer_link">
+      <static>true</static>
+      <collision name="bariyer_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/bariyer.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.6</mu>
+              <mu2>0.6</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>8e+05</kp>
+              <kd>40.0</kd>
+              <max_vel>0.2</max_vel>
+              <min_depth>0.005</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="bariyer_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/bariyer.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.4 0.15 0.03 1</ambient>
+          <diffuse>0.45 0.18 0.05 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+
+    <!-- CIZGILER -->
+    <link name="cizgiler_link">
+      <static>true</static>
+      <collision name="cizgiler_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/cizgiler.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+        <contact>
+          <ode>
+            <collide_without_contact>true</collide_without_contact>
+          </ode>
+        </contact>
+      </surface>
+      </collision>
+
+      <visual name="cizgiler_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/cizgiler.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>0.2 0.2 0.2 1</emissive> 
+        </material>
+      </visual>
+    </link>
+
+    <!-- DIK EGIM -->
+    <link name="dikegim_link">
+      <static>true</static>
+      <collision name="dikegim_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/dik egim.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.9</mu>
+              <mu2>0.9</mu2>
+            </ode>
+          </friction>
+
+          <contact>
+            <ode>
+              <kp>3e+05</kp>
+              <kd>25.0</kd>
+              <max_vel>0.1</max_vel>
+              <min_depth>0.004</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="dikegim_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/dik egim.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.2 0.2 0.2 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- KUKALAR -->
+    <link name="kukalar_link">
+      <static>true</static>
+      <collision name="kukalar_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/kukalar.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu> <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>40.0</kd>
+              <max_vel>0.2</max_vel>
+              <min_depth>0.005</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="kukalar_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/kukalar.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>1.0 0.4 0.0 1</ambient>
+          <diffuse>1.0 0.5 0.0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- SUDAN GECIS -->
+    <link name="sudangecis_link">
+      <static>true</static>
+      <collision name="sudangecis_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/sudan gecis.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.15</mu>
+              <mu2>0.15</mu2>
+            </ode>
+          </friction>
+
+          <contact>
+            <ode>
+              <kp>2e+05</kp>
+              <kd>30.0</kd>
+              <max_vel>0.1</max_vel>
+              <min_depth>0.006</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="sudangecis_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/sudan gecis.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <!-- <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material> -->
+        <material>
+          <ambient>0.2 0.4 0.6 0.7</ambient> 
+          <diffuse>0.3 0.5 0.8 0.7</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- TABELALAR -->
+    <link name="tabelalar_link">
+      <pose>0 0 0 0 0 0</pose>
+      <double_sided>true</double_sided>
+      <cast_shadows>false</cast_shadows>
+      <static>true</static>
+      <visual name="tabelalar_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/Tabelalar.obj</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <collision name="tabelalar_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/Tabelalar.obj</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.5</mu> <mu2>0.5</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>1.0</kd>
+              <max_vel>0.01</max_vel>
+              <min_depth>0.001</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- DIK ENGEL -->
+    <link name="dikengel_link">
+      <static>true</static>
+      <collision name="dikengel_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/dik engel.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu> 
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>5e+06</kp> 
+              <kd>5.0</kd>
+              <min_depth>0.005</min_depth> 
+              <max_vel>0.01</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="dikengel_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/dik engel.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.2 0.2 0.2 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ENGEBELI ARAZI -->
+    <link name="engebeliarazi_link">
+      <static>true</static>
+      <collision name="engebeliarazi_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/engebeli arazi.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>10.0</kd>
+              <min_depth>0.005</min_depth>
+              <max_vel>0.01</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="engebeliarazi_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/engebeli arazi.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- YAN EGIM -->
+    <link name="yanegim_link">
+      <static>true</static>
+      <collision name="yanegim_Col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/yan egim.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.7</mu> 
+              <mu2>0.7</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>1e+06</kp>
+              <kd>5.0</kd>
+              <min_depth>0.003</min_depth>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="yanegim_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/yan egim.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.2 0.2 0.2 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- TASLI CAKILLI YOL (GRAVEL PATH) -->
+    <link name="tasli_cakilli_yol_link">
+      <static>true</static>
+      <collision name="tasli_cakilli_yol_col">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/tasli cakilli yol.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu> <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>2e+05</kp> 
+              <kd>20.0</kd>  
+              <min_depth>0.005</min_depth> 
+              <max_vel>0.01</max_vel>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+
+      <visual name="tasli_cakilli_yol_vis">
+        <geometry>
+          <mesh>
+            <uri>model://ika_parkur_yeni/meshes/tasli cakilli yol.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ARTBOARD 1 -->
+    <link name="artboard_link">
+      <pose>6.032 29.53 1.73 -3.141546 1.570792 -0.000047</pose>
+      <static>true</static>
+      <visual name="artboard_vis">
+        <geometry>
+          <plane>
+            <size>0.28 0.40</size>
+          </plane>
+        </geometry>
+
+        <material>
+          <script>
+            <uri>model://ika_parkur_yeni/materials/scripts</uri>
+            <uri>model://ika_parkur_yeni/materials/textures</uri>
+            <name>ARTBOARD/1</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+</sdf>

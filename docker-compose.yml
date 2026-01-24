@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  ika_sim:
+    build: .
+    image: ika_custom_image
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - .:/work
+    command: bash -c "gazebo --verbose src/ika/worlds/ika.world"

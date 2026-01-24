@@ -1,0 +1,16 @@
+material ARTBOARD/1
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture Artboard_1.jpg
+      }
+    }
+  }
+}
+
+
+
