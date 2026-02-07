@@ -2,6 +2,8 @@ FROM osrf/ros:humble-desktop-full
 
 RUN apt-get update && apt-get install -y \
     ros-humble-gazebo-ros-pkgs \
+    ros-humble-joint-state-publisher-gui \
+    ros-humble-xacro \
     && rm -rf /var/lib/apt/lists/*
 
 ENV NVIDIA_VISIBLE_DEVICES=all

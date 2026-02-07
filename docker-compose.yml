@@ -2,7 +2,7 @@ version: '3.8'
 services:
   ika_sim:
     build: .
-    image: ika_custom_image
+    image: ika_image
     privileged: true
     network_mode: host
     environment:
@@ -22,3 +22,26 @@ services:
               count: all
               capabilities: [gpu]
     command: bash -c "gazebo --verbose src/ika/worlds/ika.world"
+
+  my_bot:
+    build: .
+    image: ika_image
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - __NV_PRIME_RENDER_OFFLOAD=1 
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - .:/work
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: tail -f /dev/null
