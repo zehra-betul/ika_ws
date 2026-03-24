@@ -12,5 +12,45 @@ material ARTBOARD/1
   }
 }
 
+material ARTBOARD/EIGHT
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture Eight.png
+      }
+    }
+  }
+}
 
+material ARTBOARD/STOP
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture stop_sign.png
+      }
+    }
+  }
+}
+
+material ARTBOARD/ELEVEN
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture end_of_eleven.png
+      }
+    }
+  }
+}
 

@@ -1,0 +1,25 @@
+/**:
+  ros__parameters:
+    common:
+      lid_topic:  "/points_stamped"
+      imu_topic:  "/imu"
+      time_sync_en: false
+
+    preprocess:
+      lidar_type: 2
+      scan_line: 32
+      timestamp_unit: 1
+      blind: 0.3
+
+    mapping:
+      acc_norm: 9.81
+      satu_acc: 30.0
+      satu_gyro: 35.0
+      extrinsic_est_en: true
+      extrinsic_T: [0.0, 0.0, -0.35]
+      extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+
+    pcd_save:
+      pcd_save_enable: 1
+      interval: -1
+      pcd_save_dir: "/work/PCD"

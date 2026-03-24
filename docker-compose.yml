@@ -1,8 +1,9 @@
 version: '3.8'
+
 services:
   ika_sim:
     build: .
-    image: ika_image
+    image: ros2_image:latest
     privileged: true
     network_mode: host
     environment:
@@ -14,6 +15,7 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - .:/work
+      - ./src/ika/config/velodyne_sim.yaml:/point_lio_ws/install/point_lio/share/point_lio/config/velody16.yaml
     deploy:
       resources:
         reservations:
@@ -21,13 +23,15 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-    command: bash -c "gazebo --verbose src/ika/worlds/ika.world"
+    command: tail -f /dev/null
 
   my_bot:
     build: .
-    image: ika_image
+    image: ros2_image:latest
     privileged: true
     network_mode: host
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
     environment:
       - DISPLAY=${DISPLAY}
       - NVIDIA_VISIBLE_DEVICES=all
@@ -37,6 +41,7 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - .:/work
+      - /dev:/dev
     deploy:
       resources:
         reservations:
