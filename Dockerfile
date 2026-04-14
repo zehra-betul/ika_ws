@@ -54,6 +54,12 @@ RUN mkdir -p /point_lio_ws/src && \
     bash -c "source /opt/ros/humble/setup.bash && \
              colcon build --symlink-install"
 
+# Cartographer SLAM kurulumu (Odometrisiz SLAM için en iyi alternatif)
+RUN apt-get update && apt-get install -y \
+    ros-humble-cartographer \
+    ros-humble-cartographer-ros \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV NVIDIA_VISIBLE_DEVICES=all
 ENV NVIDIA_DRIVER_CAPABILITIES=all,graphics,utility,compute
 ENV QT_X11_NO_MITSHM=1

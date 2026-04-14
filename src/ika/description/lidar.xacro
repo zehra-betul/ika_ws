@@ -75,7 +75,7 @@
         </sensor>
     </gazebo>
 
-    <!-- <joint name="imu_joint" type="fixed">
+    <joint name="imu_joint" type="fixed">
         <parent link="base_link"/>
         <child link="imu_frame"/>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -100,5 +100,5 @@
                     <stddev>2e-4</stddev> </noise>
             </imu>
         </sensor>
-    </gazebo> -->
+    </gazebo>
 </robot>

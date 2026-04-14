@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   ika_sim:
-    build: .
+    #build: .
     image: ros2_image:latest
     privileged: true
     network_mode: host
@@ -26,7 +26,7 @@ services:
     command: tail -f /dev/null
 
   my_bot:
-    build: .
+    # build: .
     image: ros2_image:latest
     privileged: true
     network_mode: host

@@ -16,14 +16,14 @@ def generate_launch_description():
             ('/scan', '/scan'),
         ],
         parameters=[{
-            'target_frame': 'laser_frame', # URDF'deki lidar frame adın
+            'target_frame': 'laser_frame', 
             'transform_tolerance': 0.01,
-            'min_height': -0.05,  # Lidar hizasından ne kadar aşağısı (metre)
-            'max_height': 0.05,  # Lidar hizasından ne kadar yukarısı (metre)
+            'min_height': -0.085, 
+            'max_height': 0.085, 
             'angle_min': -3.1415,
             'angle_max': 3.1415,
             'range_min': 0.3,
-            'range_max': 12.0,
+            'range_max': 10.0,
             'use_inf': True,
             'inf_epsilon': 1.0,
             'use_sim_time': True,
@@ -37,7 +37,6 @@ def generate_launch_description():
         name='slam_toolbox',
         output='screen',
         parameters=[
-            # Kendi yaml dosyanın yolu (aşağıda oluşturacağız)
             os.path.join(get_package_share_directory('ika'), 'config', 'mapper_params_online_async.yaml'),
             {'use_sim_time': True}
         ]
