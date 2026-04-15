@@ -1,40 +1,50 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <xacro:macro name="wheel_gazebo" params="name">
+    <xacro:macro name="front_wheel_gazebo" params="name">
         <gazebo reference="${name}">
             <material>Gazebo/Black</material>
-            <mu1 value="1.5"/> <mu2 value="0.5"/> <kp value="1000000.0"/> <kd value="100.0"/>
-            <minDepth>0.001</minDepth> <maxVel>0.01</maxVel>
-            <fdir1 value="1 0 0"/> 
+            <mu1 value="1.0"/>
+            <mu2 value="1.0"/>
+            <kp value="1000000.0"/>
+            <kd value="10.0"/>
+            <minDepth>0.001</minDepth>
         </gazebo>
     </xacro:macro>
 
-    <xacro:wheel_gazebo name="front_left_wheel"/>
-    <xacro:wheel_gazebo name="front_right_wheel"/>
-    <xacro:wheel_gazebo name="rear_left_wheel"/>
-    <xacro:wheel_gazebo name="rear_right_wheel"/>
+    <xacro:macro name="rear_wheel_gazebo" params="name">
+        <gazebo reference="${name}">
+            <material>Gazebo/Black</material>
+            <mu1 value="0.0"/> <mu2 value="0.0"/>
+            <kp value="1000000.0"/>
+            <kd value="10.0"/>
+            <minDepth>0.001</minDepth>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:front_wheel_gazebo name="front_left_wheel"/>
+    <xacro:front_wheel_gazebo name="front_right_wheel"/>
+    <xacro:rear_wheel_gazebo name="rear_left_wheel"/>
+    <xacro:rear_wheel_gazebo name="rear_right_wheel"/>
 
     <gazebo>
         <plugin name="ika_diff_drive" filename="libgazebo_ros_diff_drive.so">
-            <num_wheel_pairs>2</num_wheel_pairs>
+            <num_wheel_pairs>1</num_wheel_pairs>
             <left_joint>front_left_joint</left_joint>
-            <left_joint>rear_left_joint</left_joint>
             <right_joint>front_right_joint</right_joint>
-            <right_joint>rear_right_joint</right_joint>
 
             <wheel_separation>${chassis_width + track_width}</wheel_separation>
             <wheel_diameter>${2 * track_radius}</wheel_diameter>
 
-            <max_wheel_torque>400</max_wheel_torque> <max_wheel_acceleration>0.5</max_wheel_acceleration>
-            <max_linear_velocity>0.6</max_linear_velocity> 
-            <max_angular_velocity>0.8</max_angular_velocity>
+            <max_wheel_torque>200</max_wheel_torque>
+            <max_wheel_acceleration>1.0</max_wheel_acceleration>
 
-            <odometry_frame>odom</odometry_frame>
-            <robot_base_frame>base_footprint</robot_base_frame>
             <publish_odom>true</publish_odom>
             <publish_odom_tf>true</publish_odom_tf>
             <publish_wheel_tf>true</publish_wheel_tf>
+            
+            <odometry_frame>odom</odometry_frame>
+            <robot_base_frame>base_footprint</robot_base_frame>
             <command_topic>cmd_vel</command_topic>
         </plugin>
     </gazebo>
