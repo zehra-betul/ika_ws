@@ -26,7 +26,7 @@
     <joint name="chassis_joint" type="fixed">
         <parent link="base_link"/>
         <child link="chassis"/>
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="0 0 0.2" rpy="0 0 0"/>
     </joint>
 
     <link name="chassis">
@@ -81,7 +81,7 @@
     </link>
 
     <joint name="front_camera_joint" type="fixed">
-        <parent link="base_link"/>
+        <parent link="base_link"/>  
         <child link="front_camera_link"/>
         <origin xyz="${chassis_length/2} 0 ${chassis_height/2}" rpy="0 0 0"/>
     </joint>

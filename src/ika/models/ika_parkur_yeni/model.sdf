@@ -49,17 +49,17 @@
         <surface>
           <friction>
             <ode>
-              <mu>0.75</mu>
-              <mu2>0.75</mu2>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
             </ode>
           </friction>
 
           <contact>
             <ode>
-              <kp>5e+05</kp>
-              <kd>30.0</kd>
-              <max_vel>0.05</max_vel>
-              <min_depth>0.004</min_depth>
+              <kp>1e+06</kp>
+              <kd>100.0</kd>
+              <max_vel>0.001</max_vel>
+              <min_depth>0.001</min_depth>
             </ode>
           </contact>
         </surface>

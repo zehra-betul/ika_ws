@@ -38,14 +38,29 @@ def generate_launch_description():
                                    '-entity', 'my_bot',
                                    '-x', '1.5',      # X konumu
                                    '-y', '0',      # Y konumu
-                                   '-z', '0.5',    # Robotu biraz havadan bırakmak iyidir (Gömülmeyi önler)
+                                   '-z', '0.5',    # Robotu biraz havadan bırakmak için Z konumu
                                    '-Y', '3.1415'], # Yaw açısı: 3.1415 radyan (180 derece) tam ters yöne bakar
                         output='screen')
-#hareketli engel icin
+    #hareketli engel icin
     kup_kontrol = Node(
         package=package_name,
         executable='kup_hareket.py',
         output='screen'
+    )
+
+    ekf_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_filter_node',
+        output='screen',
+        parameters=[
+            os.path.join(
+                get_package_share_directory(package_name),
+                'config',
+                'ekf.yaml'
+            ),
+            {'use_sim_time': True}  # Gazebo sim time ile senkron çalışır
+        ]
     )
 
     # Launch them all!
@@ -53,5 +68,6 @@ def generate_launch_description():
         rsp,
         gazebo,
         spawn_entity,
-        kup_kontrol
+        kup_kontrol,
+        ekf_node,
     ])
