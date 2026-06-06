@@ -44,6 +44,11 @@ install(
 )
 # =========================
 
+install(
+  DIRECTORY rviz
+  DESTINATION share/${PROJECT_NAME}
+)
+
 install(PROGRAMS
   src/kup_hareket.py
   src/safe_stop_node.py

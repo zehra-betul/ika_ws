@@ -5,7 +5,7 @@
 
     <xacro:property name="chassis_length" value="1.5"/>
     <xacro:property name="chassis_width"  value="0.8"/>
-    <xacro:property name="chassis_height" value="0.5"/>
+    <xacro:property name="chassis_height" value="0.35"/>
     <xacro:property name="track_width"    value="0.15"/>
     <xacro:property name="track_radius"   value="0.25"/>
 
@@ -26,7 +26,7 @@
     <joint name="chassis_joint" type="fixed">
         <parent link="base_link"/>
         <child link="chassis"/>
-        <origin xyz="0 0 0.2" rpy="0 0 0"/>
+        <origin xyz="0 0 0.05" rpy="0 0 0"/>
     </joint>
 
     <link name="chassis">

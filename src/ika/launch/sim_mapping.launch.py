@@ -17,9 +17,9 @@ def generate_launch_description():
         ],
         parameters=[{
             'target_frame': 'laser_frame', 
-            'transform_tolerance': 0.01,
-            'min_height': -0.085, 
-            'max_height': 0.085, 
+            'transform_tolerance': 0.15,
+            'min_height': -0.1, #-0.085, 
+            'max_height': 0.1, #0.085, 
             'angle_min': -3.1415,
             'angle_max': 3.1415,
             'range_min': 0.3,
@@ -37,12 +37,12 @@ def generate_launch_description():
         name='slam_toolbox',
         output='screen',
         parameters=[
-            os.path.join(get_package_share_directory('ika'), 'config', 'mapper_params_online_async.yaml'),
+            os.path.join(get_package_share_directory('ika'), 'config', 'mapper_params_localization.yaml'),
             {'use_sim_time': True}
         ]
     )
 
     return LaunchDescription([
-        pointcloud_to_laserscan_node,
+        #pointcloud_to_laserscan_node,
         slam_toolbox_node
     ])

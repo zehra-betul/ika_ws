@@ -27,4 +27,4 @@ ekf_filter_node:
                   true,  false, false]
     imu0_differential: false
     imu0_remove_gravitational_acceleration: true
-    imu0_relative: true 
+    imu0_relative: false 

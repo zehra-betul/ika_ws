@@ -99,14 +99,15 @@
 
       <plugin name="kup_move" filename="libgazebo_ros_planar_move.so">
         <ros>
-          <namespace>/</namespace>
-          <remapping>cmd_vel:=kup_cmd_vel</remapping>
+            <namespace>/kup</namespace>          <!-- / → /kup -->
+            <remapping>cmd_vel:=kup_cmd_vel</remapping>
+            <remapping>odom:=kup_odom</remapping>  <!-- bunu ekleyin -->
         </ros>
         <update_rate>100</update_rate>
         <publish_rate>10</publish_rate>
-        <odometry_frame>odom</odometry_frame>
+        <odometry_frame>kup_odom</odometry_frame>    <!-- odom → kup_odom -->
         <robot_base_frame>link</robot_base_frame>
-      </plugin>
+    </plugin>
     </model>
 
   </world>

@@ -1,4 +1,4 @@
-image: save_barrel.pgm
+image: /work/src/ika/maps/save_barrel.pgm
 mode: trinary
 resolution: 0.05
 origin: [-21.9, -6.14, 0]

@@ -68,6 +68,6 @@ def generate_launch_description():
         rsp,
         gazebo,
         spawn_entity,
-        kup_kontrol,
+        # kup_kontrol,
         #ekf_node,
     ])
