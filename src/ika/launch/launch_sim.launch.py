@@ -69,5 +69,5 @@ def generate_launch_description():
         gazebo,
         spawn_entity,
         kup_kontrol,
-        ekf_node,
+        #ekf_node,
     ])

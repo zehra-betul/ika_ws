@@ -34,7 +34,7 @@
         <sensor name="lidar_sensor" type="gpu_ray">
             <pose>0 0 0 0 0 0</pose>
             <visualize>false</visualize>
-            <update_rate>10</update_rate>
+            <update_rate>30</update_rate>
             <ray>
                 <scan>
                     <horizontal>
@@ -49,7 +49,7 @@
                     </vertical>
                 </scan>
                 <range>
-                    <min>0.3</min>
+                    <min>0.76</min>
                     <max>12.0</max>
                 </range>
             </ray>

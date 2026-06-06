@@ -1,0 +1,255 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="snake_track">
+
+    <include><uri>model://sun</uri></include>
+
+    <!-- Zemin -->
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="col">
+          <geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+          <material><ambient>0.55 0.35 0.15 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================================================
+         LAYOUT (kuşbakışı, Y ekseni yukarı)
+
+         Koridor genişliği: 5m
+         Koridor uzunluğu: 30m
+         Viraj genişliği: 5m (duvarlar arası)
+         Duvar kalınlığı: 0.3m
+
+         KOR1: X=-12.5..-7.5,  Y=0..30   (sol, yukarı gidiş)
+         KOR2: X=-2.5..+2.5,   Y=0..30   (orta, aşağı gidiş)
+         KOR3: X=+7.5..+12.5,  Y=0..30   (sağ, yukarı gidiş)
+
+         ÜST VİRAJ: KOR1→KOR2, Y=30..35
+         ALT VİRAJ: KOR2→KOR3, Y=-5..0
+
+         Robot başlangıç: KOR1 altında (-10, -2)
+    ================================================== -->
+
+    <!-- ========== YOL ZEMİNİ (görsel) ========== -->
+
+    <model name="road_kor1">
+      <static>true</static><pose>-10 15 0.01 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><box><size>5 30 0.02</size></box></geometry>
+        <material><ambient>0.22 0.22 0.22 1</ambient></material></visual></link>
+    </model>
+
+    <model name="road_kor2">
+      <static>true</static><pose>0 15 0.01 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><box><size>5 30 0.02</size></box></geometry>
+        <material><ambient>0.22 0.22 0.22 1</ambient></material></visual></link>
+    </model>
+
+    <model name="road_kor3">
+      <static>true</static><pose>10 15 0.01 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><box><size>5 30 0.02</size></box></geometry>
+        <material><ambient>0.22 0.22 0.22 1</ambient></material></visual></link>
+    </model>
+
+    <!-- Üst viraj zemini -->
+    <model name="road_top">
+      <static>true</static><pose>-5 32.5 0.01 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><box><size>10 5 0.02</size></box></geometry>
+        <material><ambient>0.22 0.22 0.22 1</ambient></material></visual></link>
+    </model>
+
+    <!-- Alt viraj zemini -->
+    <model name="road_bot">
+      <static>true</static><pose>5 -2.5 0.01 0 0 0</pose>
+      <link name="link"><visual name="v"><geometry><box><size>10 5 0.02</size></box></geometry>
+        <material><ambient>0.22 0.22 0.22 1</ambient></material></visual></link>
+    </model>
+
+    <!-- ========== DUVARLAR (turuncu) ========== -->
+    <!-- Renk: turuncu = 0.85 0.45 0.2 -->
+
+    <!-- ---- KOR1 SOL DIŞ DUVAR ---- -->
+    <model name="w_kor1_left">
+      <static>true</static><pose>-12.65 15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 30 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 30 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ---- KOR1-KOR2 ARASI ORTAK İÇ DUVAR ---- -->
+    <model name="w_mid_12">
+      <static>true</static><pose>-5.15 15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 30 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 30 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ---- KOR2 SAĞ / KOR3 SOL ARASI İÇ DUVAR ---- -->
+    <model name="w_mid_23">
+      <static>true</static><pose>5.15 15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 30 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 30 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ---- KOR3 SAĞ DIŞ DUVAR ---- -->
+    <model name="w_kor3_right">
+      <static>true</static><pose>12.65 15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 30 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 30 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ========== ÜST VİRAJ (KOR1→KOR2, Y=30..35) ========== -->
+
+    <!-- Üst dış duvar (Y=35.15, X: -12.65..+5.15 arası) -->
+    <model name="w_top_outer">
+      <static>true</static><pose>-8.9 35.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>7.5 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>7.5 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Üst iç duvar (Y=29.85, X: -12.65..-5.15 arası  ve  -5.15..+5.15 → açık!) -->
+    <!-- Sol kol kapama -->
+    <model name="w_top_inner_close_left">
+      <static>true</static><pose>-8.9 29.85 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>7.5 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>7.5 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Viraj sağ kapama duvarı (X=-5.15, Y:30..35) -->
+    <model name="w_top_right_cap">
+      <static>true</static><pose>-5.15 32.5 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 5 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 5 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Üst viraj KOR2 tarafı devam duvarı (Y=35.15, X:-5.15..+5.15) -->
+    <model name="w_top_outer_right">
+      <static>true</static><pose>0 35.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>10 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Üst viraj KOR2 iç taraf kapama (Y=29.85, X:-5.15..+5.15) -->
+    <model name="w_top_inner_right">
+      <static>true</static><pose>0 29.85 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>10 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ========== ALT VİRAJ (KOR2→KOR3, Y=-5..0) ========== -->
+
+    <!-- Alt dış duvar (Y=-5.15, X: -5.15..+12.65) -->
+    <model name="w_bot_outer">
+      <static>true</static><pose>5 -5.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>17.5 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>17.5 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Alt iç duvar sol taraf kapama (Y=0.15, X:-5.15..+5.15) -->
+    <model name="w_bot_inner_left">
+      <static>true</static><pose>0 0.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>10 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Alt iç duvar sağ taraf kapama (Y=0.15, X:+5.15..+12.65) -->
+    <model name="w_bot_inner_right">
+      <static>true</static><pose>8.9 0.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>7.5 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>7.5 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Alt viraj sol kapama (X=5.15, Y:-5..0) -->
+    <model name="w_bot_left_cap">
+      <static>true</static><pose>5.15 -2.5 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3 5 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.3 5 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ========== AÇIK UÇLAR (başlangıç/bitiş) ========== -->
+
+    <!-- KOR1 alt kapalı (robot buradan girmez, kapalı) -->
+    <model name="w_kor1_bot">
+      <static>true</static><pose>-10 -0.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>5 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- KOR3 üst kapalı -->
+    <model name="w_kor3_top">
+      <static>true</static><pose>10 30.15 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>5 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5 0.3 0.8</size></box></geometry>
+          <material><ambient>0.85 0.45 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ========== BAŞLANGIÇ / BİTİŞ ÇİZGİLERİ ========== -->
+
+    <!-- Başlangıç: KOR1 alt açık taraf — robot buradan spawn -->
+    <!-- KOR1 alt = Y=0, X=-12.65..-7.35 arasında açık bırakıldı -->
+    <model name="start_line">
+      <static>true</static><pose>-10 0.5 0.02 0 0 0</pose>
+      <link name="link"><visual name="v">
+        <geometry><box><size>5 0.12 0.02</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient></material>
+      </visual></link>
+    </model>
+
+    <!-- Bitiş: KOR3 üst açık taraf -->
+    <model name="finish_line">
+      <static>true</static><pose>10 29.5 0.02 0 0 0</pose>
+      <link name="link"><visual name="v">
+        <geometry><box><size>5 0.12 0.02</size></box></geometry>
+        <material><ambient>0 0.85 0.2 1</ambient></material>
+      </visual></link>
+    </model>
+
+  </world>
+</sdf>
