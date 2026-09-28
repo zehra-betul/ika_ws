@@ -70,3 +70,17 @@ WORKDIR /work
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && \
     echo "source /point_lio_ws/install/setup.bash" >> ~/.bashrc && \
     echo "source /work/install/setup.bash" >> ~/.bashrc
+
+RUN apt-get update && apt-get install -y \
+    ros-humble-nav2-mppi-controller \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN apt-get update && apt-get install -y \
+    ros-humble-librealsense2* \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    && pip3 install --no-deps mediapipe==0.10.9 \
+    && pip3 install "numpy==1.26.4" "protobuf==3.20.3" absl-py flatbuffers sounddevice \
+    && rm -rf /var/lib/apt/lists/*

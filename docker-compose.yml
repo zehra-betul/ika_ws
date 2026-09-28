@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   ika_sim:
-    #build: .
+    build: .
     image: ros2_image:latest
     privileged: true
     network_mode: host
@@ -15,6 +15,7 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - .:/work
+      - /dev:/dev 
       - ./src/ika/config/velodyne_sim.yaml:/point_lio_ws/install/point_lio/share/point_lio/config/velody16.yaml
     deploy:
       resources:

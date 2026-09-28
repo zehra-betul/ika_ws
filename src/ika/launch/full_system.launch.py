@@ -21,7 +21,7 @@ def generate_launch_description():
 
     declare_world = DeclareLaunchArgument(
         'world',
-        default_value=os.path.join(pkg_share, 'worlds', 'barel.world'),
+        default_value=os.path.join(pkg_share, 'worlds', 'trafik_isikli.world'),
         description='Gazebo dünya dosyası',
     )
 
@@ -85,16 +85,16 @@ def generate_launch_description():
         )]
     )
 
-    # ekf_node = Node(
-    #     package='robot_localization',
-    #     executable='ekf_node',
-    #     name='ekf_filter_node',
-    #     output='screen',
-    #     parameters=[
-    #         os.path.join(pkg_share, 'config', 'ekf.yaml'),
-    #         {'use_sim_time': True},
-    #     ],
-    # )
+    ekf_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_filter_node',
+        output='screen',
+        parameters=[
+            os.path.join(pkg_share, 'config', 'ekf.yaml'),
+            {'use_sim_time': True},
+        ],
+    )
 
     # kup_kontrol = Node(
     #     package=package_name,
@@ -215,7 +215,7 @@ def generate_launch_description():
         rsp_launch,
         gazebo_launch,
         spawn_entity,
-        #ekf_node,
+        ekf_node,
         # kup_kontrol,
         slam_node,
         rviz_node,

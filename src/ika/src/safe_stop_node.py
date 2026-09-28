@@ -9,18 +9,19 @@ from sensor_msgs.msg import LaserScan
 from geometry_msgs.msg import Twist, PoseStamped
 
 
-GUVENLI_MESAFE     = 1.5
-YAVASLA_MESAFE     = 2.5
-YAN_GUVENLI_MESAFE = 0.8
+GUVENLI_MESAFE      = 1.5
+YAVASLA_MESAFE      = 2.5
+YAN_GUVENLI_MESAFE  = 0.5 #0.8
 ARKA_GUVENLI_MESAFE = 0.8
-ARKA_ACI_DEG       = 40.0
+ARKA_ACI_DEG        = 40.0
 
 ON_ACI_DEG      = 40.0
 ON_SAG_ACI_DEG  = 80.0
 ON_SOL_ACI_DEG  = 80.0
 
-GERI_GIT_SURE   = 2.0   # saniye
-GERI_GIT_HIZ    = -0.2  # m/s
+GERI_GIT_SURE   = 2.0
+GERI_GIT_HIZ    = -0.2
+DONMEK_ICIN_MIN_ON_MESAFE = 1.8 #2.5  
 
 
 class SafeStopNode(Node):
@@ -28,13 +29,13 @@ class SafeStopNode(Node):
     def __init__(self):
         super().__init__('safe_stop_node')
 
-        self.on_mesafe     = float('inf')
-        self.on_sag_mesafe = float('inf')
-        self.on_sol_mesafe = float('inf')
-        self.arka_mesafe   = float('inf')
-        self.engel_durumu  = False
+        self.on_mesafe      = float('inf')
+        self.on_sag_mesafe  = float('inf')
+        self.on_sol_mesafe  = float('inf')
+        self.arka_mesafe    = float('inf')
+        self.engel_durumu   = False
         self.geri_gidiliyor = False
-        self.geri_timer    = None
+        self.geri_timer     = None
 
         sensor_qos = QoSProfile(
             depth=10,
@@ -48,9 +49,6 @@ class SafeStopNode(Node):
         self.cmd_sub = self.create_subscription(
             Twist, 'cmd_vel_raw', self.cmd_vel_callback, 10
         )
-        self.goal_sub = self.create_subscription(
-            PoseStamped, '/goal_pose', self.goal_callback, 10
-        )
         self.cmd_pub = self.create_publisher(Twist, 'cmd_vel', 10)
 
         self.get_logger().info(
@@ -60,29 +58,32 @@ class SafeStopNode(Node):
             f'Dinliyor: /cmd_vel_raw → Yayınlıyor: /cmd_vel'
         )
 
-    def goal_callback(self, msg):
-        if self.engel_durumu:
-            self.get_logger().info('Yeni goal geldi, önce geri gidiliyor...')
-            self.geri_gidiliyor = True
-            if self.geri_timer is not None:
-                self.geri_timer.cancel()
-            self.geri_timer = self.create_timer(GERI_GIT_SURE, self.geri_gitmeyi_durdur)
+    def geri_git_baslat(self):
+        if self.geri_gidiliyor:
+            return
+        self.geri_gidiliyor = True
+        self.engel_durumu   = False
+        self.get_logger().warn('Geri gidiliyor...')
+        if self.geri_timer is not None:
+            self.geri_timer.cancel()
+        self.geri_timer = self.create_timer(GERI_GIT_SURE, self.geri_gitmeyi_durdur)
 
     def geri_gitmeyi_durdur(self):
         self.geri_gidiliyor = False
-        self.engel_durumu = False
+        self.engel_durumu   = False
         if self.geri_timer is not None:
             self.geri_timer.cancel()
             self.geri_timer = None
-        self.get_logger().info('Geri gitme tamamlandı, hedefe devam ediliyor.')
+        self.cmd_pub.publish(Twist())
+        self.get_logger().info('Geri gitme tamamlandı.')
 
     def scan_callback(self, msg: LaserScan):
-        on_pencere    = math.radians(ON_ACI_DEG)
-        on_sag_min    = math.radians(-ON_SAG_ACI_DEG)
-        on_sag_max    = math.radians(-ON_ACI_DEG)
-        on_sol_min    = math.radians(ON_ACI_DEG)
-        on_sol_max    = math.radians(ON_SOL_ACI_DEG)
-        arka_sinir    = math.radians(180.0 - ARKA_ACI_DEG)
+        on_pencere = math.radians(ON_ACI_DEG)
+        on_sag_min = math.radians(-ON_SAG_ACI_DEG)
+        on_sag_max = math.radians(-ON_ACI_DEG)
+        on_sol_min = math.radians(ON_ACI_DEG)
+        on_sol_max = math.radians(ON_SOL_ACI_DEG)
+        arka_sinir = math.radians(180.0 - ARKA_ACI_DEG)
 
         en_yakin_on     = float('inf')
         en_yakin_on_sag = float('inf')
@@ -100,20 +101,13 @@ class SafeStopNode(Node):
                 continue
 
             if abs(aci) <= on_pencere:
-                if mesafe < en_yakin_on:
-                    en_yakin_on = mesafe
-
+                en_yakin_on = min(en_yakin_on, mesafe)
             if on_sag_min <= aci <= on_sag_max:
-                if mesafe < en_yakin_on_sag:
-                    en_yakin_on_sag = mesafe
-
+                en_yakin_on_sag = min(en_yakin_on_sag, mesafe)
             if on_sol_min <= aci <= on_sol_max:
-                if mesafe < en_yakin_on_sol:
-                    en_yakin_on_sol = mesafe
-
+                en_yakin_on_sol = min(en_yakin_on_sol, mesafe)
             if abs(aci) >= arka_sinir:
-                if mesafe < en_yakin_arka:
-                    en_yakin_arka = mesafe
+                en_yakin_arka = min(en_yakin_arka, mesafe)
 
         self.on_mesafe     = en_yakin_on
         self.on_sag_mesafe = en_yakin_on_sag
@@ -134,8 +128,9 @@ class SafeStopNode(Node):
         on_sol_engel = self.on_sol_mesafe < YAN_GUVENLI_MESAFE
         arka_engel   = self.arka_mesafe   < ARKA_GUVENLI_MESAFE
         yavasla      = self.on_mesafe     < YAVASLA_MESAFE
+        donmek_icin_yer_var = self.on_mesafe > DONMEK_ICIN_MIN_ON_MESAFE
 
-        # Geri gitme modunda
+        # Geri gitme modunda Nav2'yi yoksay
         if self.geri_gidiliyor:
             if arka_engel:
                 self.cmd_pub.publish(Twist())
@@ -148,60 +143,91 @@ class SafeStopNode(Node):
                 yeni.linear.x = GERI_GIT_HIZ
                 self.cmd_pub.publish(yeni)
                 self.get_logger().info(
-                    f'Geri gidiliyor. Arka mesafe: {self.arka_mesafe:.2f}m',
+                    f'Geri gidiliyor. Arka: {self.arka_mesafe:.2f}m',
                     throttle_duration_sec=1.0
                 )
             return
 
         if msg.linear.x > 0.0:
+
+            # Önde engel → geri git
             if on_engel:
-                self.engel_durumu = True
                 self.cmd_pub.publish(Twist())
                 self.get_logger().warn(
-                    f'Araç durduruldu! Ön engel: {self.on_mesafe:.2f}m — '
-                    f'Yeni goal verin, geri gidecek.',
+                    f'Ön engel: {self.on_mesafe:.2f}m — geri gidiliyor.',
                     throttle_duration_sec=0.5
                 )
+                self.geri_git_baslat()
                 return
 
+            # Her iki yanda engel → geri git
+            if on_sag_engel and on_sol_engel:
+                self.cmd_pub.publish(Twist())
+                self.get_logger().warn(
+                    'Her iki yan engel — geri gidiliyor.',
+                    throttle_duration_sec=0.5
+                )
+                self.geri_git_baslat()
+                return
+
+            # Yavaşlama bölgesi, yanlar temiz
             if yavasla and not on_sag_engel and not on_sol_engel:
                 yeni = Twist()
                 yeni.linear.x  = msg.linear.x * (self.on_mesafe / YAVASLA_MESAFE)
                 yeni.angular.z = msg.angular.z
                 self.cmd_pub.publish(yeni)
                 self.get_logger().info(
-                    f'Yavaşlıyor. Ön mesafe: {self.on_mesafe:.2f}m',
+                    f'Yavaşlıyor. Ön: {self.on_mesafe:.2f}m',
                     throttle_duration_sec=1.0
                 )
                 return
 
+            # Sağda engel — önde yeterli alan varsa sola dön, yoksa geri git
             if on_sag_engel and not on_sol_engel:
-                yeni = Twist()
-                yeni.linear.x  = msg.linear.x * 0.5
-                yeni.angular.z = 0.5
-                self.cmd_pub.publish(yeni)
-                self.get_logger().warn(
-                    'Ön-sağ engel, sola dönülüyor.',
-                    throttle_duration_sec=0.5
-                )
+                if donmek_icin_yer_var:
+                    yeni = Twist()
+                    yeni.linear.x  = msg.linear.x * 0.5
+                    yeni.angular.z = 0.5
+                    self.cmd_pub.publish(yeni)
+                    self.get_logger().warn(
+                        f'Ön-sağ engel, sola dönülüyor. Ön: {self.on_mesafe:.2f}m',
+                        throttle_duration_sec=0.5
+                    )
+                else:
+                    self.cmd_pub.publish(Twist())
+                    self.get_logger().warn(
+                        f'Ön-sağ engel ama alan yok — geri gidiliyor. Ön: {self.on_mesafe:.2f}m',
+                        throttle_duration_sec=0.5
+                    )
+                    self.geri_git_baslat()
                 return
 
+            # Solda engel — önde yeterli alan varsa sağa dön, yoksa geri git
             if on_sol_engel and not on_sag_engel:
-                yeni = Twist()
-                yeni.linear.x  = msg.linear.x * 0.5
-                yeni.angular.z = -0.5
-                self.cmd_pub.publish(yeni)
-                self.get_logger().warn(
-                    'Ön-sol engel, sağa dönülüyor.',
-                    throttle_duration_sec=0.5
-                )
+                if donmek_icin_yer_var:
+                    yeni = Twist()
+                    yeni.linear.x  = msg.linear.x * 0.5
+                    yeni.angular.z = -0.5
+                    self.cmd_pub.publish(yeni)
+                    self.get_logger().warn(
+                        f'Ön-sol engel, sağa dönülüyor. Ön: {self.on_mesafe:.2f}m',
+                        throttle_duration_sec=0.5
+                    )
+                else:
+                    self.cmd_pub.publish(Twist())
+                    self.get_logger().warn(
+                        f'Ön-sol engel ama alan yok — geri gidiliyor. Ön: {self.on_mesafe:.2f}m',
+                        throttle_duration_sec=0.5
+                    )
+                    self.geri_git_baslat()
                 return
 
-            if on_sag_engel and on_sol_engel:
-                self.engel_durumu = True
+        # Dar alanda spin engelle
+        if msg.linear.x == 0.0 and abs(msg.angular.z) > 0.1:
+            if on_sag_engel or on_sol_engel:
                 self.cmd_pub.publish(Twist())
                 self.get_logger().warn(
-                    'Araç durduruldu! Her iki yan engel.',
+                    'Dar alanda spin engellendi!',
                     throttle_duration_sec=0.5
                 )
                 return
