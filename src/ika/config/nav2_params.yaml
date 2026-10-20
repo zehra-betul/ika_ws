@@ -168,8 +168,9 @@ controller_server:
       trans_stopped_velocity: 0.25
       short_circuit_trajectory_evaluation: True
       stateful: True
-      critics: ["Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
-      BaseObstacle.scale: 0.02
+      # ObstacleFootprint checks the whole rectangular footprint, BaseObstacle only the center cell
+      critics: ["Oscillation", "ObstacleFootprint", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      ObstacleFootprint.scale: 0.02
       PathAlign.scale: 32.0
       PathAlign.forward_point_distance: 0.1
       GoalAlign.scale: 24.0
@@ -193,12 +194,18 @@ local_costmap:
       height: 5
       resolution: 0.05
       # robot_radius: 0.95
-      footprint: "[[0.75, 0.55], [0.75, -0.55], [-0.75, -0.55], [-0.75, 0.55]]"
+      # Wheels (r=0.25 at x=±0.68) reach x=±0.93, outer wheel edge is at y=±0.55
+      footprint: "[[0.93, 0.55], [0.93, -0.55], [-0.93, -0.55], [-0.93, 0.55]]"
+      # The lidar (0.65 m above ground) sees cone tips and barrier tops, which are narrower
+      # than the parts the wheels touch. The padding covers that and the skid-steer slip.
+      footprint_padding: 0.10
       plugins: ["voxel_layer", "inflation_layer"]
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 2.0
-        inflation_radius: 1.5
+        # Softer decay keeps the planned path near the corridor center, away from barriers.
+        # The widened cone gaps (>= 1.84 m) stay passable with these values.
+        cost_scaling_factor: 2.5
+        inflation_radius: 1.8
       voxel_layer:
         plugin: "nav2_costmap_2d::VoxelLayer"
         enabled: True
@@ -233,7 +240,11 @@ global_costmap:
       robot_base_frame: base_link
       use_sim_time: True
       # robot_radius: 0.95
-      footprint: "[[0.75, 0.55], [0.75, -0.55], [-0.75, -0.55], [-0.75, 0.55]]"
+      # Wheels (r=0.25 at x=±0.68) reach x=±0.93, outer wheel edge is at y=±0.55
+      footprint: "[[0.93, 0.55], [0.93, -0.55], [-0.93, -0.55], [-0.93, 0.55]]"
+      # The lidar (0.65 m above ground) sees cone tips and barrier tops, which are narrower
+      # than the parts the wheels touch. The padding covers that and the skid-steer slip.
+      footprint_padding: 0.10
       resolution: 0.05
       track_unknown_space: true
       plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
@@ -256,8 +267,10 @@ global_costmap:
         map_subscribe_transient_local: True
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 2.0
-        inflation_radius: 1.5
+        # Softer decay keeps the planned path near the corridor center, away from barriers.
+        # The widened cone gaps (>= 1.84 m) stay passable with these values.
+        cost_scaling_factor: 2.5
+        inflation_radius: 1.8
       always_send_full_costmap: True
 
 map_server:
@@ -341,7 +354,8 @@ velocity_smoother:
     use_sim_time: True
     smoothing_frequency: 20.0
     scale_velocities: False
-    feedback: "OPEN_LOOP"
+    # Ramp from the measured speed, so resuming after a stop or escape is smooth
+    feedback: "CLOSED_LOOP"
     max_velocity: [0.5, 0.0, 1.0]
     min_velocity: [-0.5, 0.0, -1.0]
     max_accel: [2.5, 0.0, 3.2]
@@ -351,3 +365,41 @@ velocity_smoother:
     deadband_velocity: [0.0, 0.0, 0.0]
     velocity_timeout: 1.0
     #cmd_vel_topic: "cmd_vel_raw" 
+
+collision_monitor:
+  ros__parameters:
+    use_sim_time: True
+    base_frame_id: "base_footprint"
+    odom_frame_id: "odom"
+    # Input: proximity_guard output, output: Gazebo diff drive plugin
+    cmd_vel_in_topic: "cmd_vel_guarded"
+    cmd_vel_out_topic: "cmd_vel"
+    transform_tolerance: 0.5
+    source_timeout: 2.0
+    base_shift_correction: True
+    stop_pub_timeout: 2.0
+    polygons: ["PolygonSlow", "FootprintApproach"]
+    # Slow down to 40% (linear and angular) when anything is within ~0.25-0.35 m
+    # of the padded footprint, so narrow gaps and tail swing happen slowly
+    PolygonSlow:
+      type: "polygon"
+      action_type: "slowdown"
+      points: [1.4, 0.9, 1.4, -0.9, -1.4, -0.9, -1.4, 0.9]
+      slowdown_ratio: 0.4
+      max_points: 3
+      visualize: True
+      polygon_pub_topic: "polygon_slowdown"
+    # Simulates the commanded twist (linear + angular) with the real footprint and slows
+    # the robot so that a collision is never closer than time_before_collision seconds
+    FootprintApproach:
+      type: "polygon"
+      action_type: "approach"
+      footprint_topic: "/local_costmap/published_footprint"
+      time_before_collision: 1.5
+      simulation_time_step: 0.05
+      max_points: 3
+      visualize: False
+    observation_sources: ["scan"]
+    scan:
+      type: "scan"
+      topic: "/scan"

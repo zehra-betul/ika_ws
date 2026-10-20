@@ -15,10 +15,12 @@
     <!-- BASE FOOTPRINT -->
     <link name="base_footprint"/>
     
+    <!-- base_footprint lies on the ground under base_link (REP-105).
+         Wheel bottom is at z = 0.1 - 2*track_radius relative to base_link. -->
     <joint name="base_footprint_joint" type="fixed">
         <parent link="base_footprint"/>
         <child link="base_link"/>
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="0 0 ${2*track_radius - 0.1}" rpy="0 0 0"/>
     </joint>
 
 

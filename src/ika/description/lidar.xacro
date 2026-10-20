@@ -1,8 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <xacro:property name="chassis_height" value="0.5"/>
-    <xacro:property name="track_radius"   value="0.25"/>
+    <!-- Dimensions are defined in ika_core.xacro, which is included before this file -->
 
     <joint name="laser_joint" type="fixed">
         <parent link="base_link"/>

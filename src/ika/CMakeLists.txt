@@ -52,6 +52,7 @@ install(
 install(PROGRAMS
   src/kup_hareket.py
   src/safe_stop_node.py
+  src/proximity_guard_node.py
   src/kamera_mesafe.py
   DESTINATION lib/${PROJECT_NAME}
 )

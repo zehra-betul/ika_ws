@@ -220,5 +220,5 @@ def generate_launch_description():
         slam_node,
         rviz_node,
         nav2_launch,
-        safe_stop,
+        # safe_stop,  # replaced by nav2 collision_monitor (cmd_vel_raw -> cmd_vel)
     ])

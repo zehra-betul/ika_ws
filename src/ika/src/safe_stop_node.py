@@ -12,8 +12,22 @@ from geometry_msgs.msg import Twist, PoseStamped
 GUVENLI_MESAFE      = 1.5
 YAVASLA_MESAFE      = 2.5
 YAN_GUVENLI_MESAFE  = 0.5 #0.8
-ARKA_GUVENLI_MESAFE = 0.8
-ARKA_ACI_DEG        = 40.0
+# Rear distance is measured from the lidar (= robot center), and the rear wheels
+# extend 0.93 m behind it, so the threshold must be larger than that.
+ARKA_GUVENLI_MESAFE = 1.3
+ARKA_ACI_DEG        = 40.0   # no longer used (rear check is corridor based)
+
+# Corridor the robot sweeps while driving straight (lidar is at the base_link center)
+ROBOT_HALF_WIDTH = 0.55   # outer edge of the wheels
+CORRIDOR_MARGIN  = 0.10   # extra lateral clearance on each side
+
+# Circle swept by the robot when it rotates in place (farthest wheel corner is ~1.08 m
+# from the center) plus a margin. If anything is closer than this, rotating is unsafe.
+SPIN_CLEARANCE_RADIUS = 1.2
+
+# A "corridor" = long walls on BOTH sides (each at least this long, seen within the
+# spin window). Two cones or a single wall are not a corridor, rotation stays allowed.
+CORRIDOR_MIN_LENGTH = 0.5
 
 ON_ACI_DEG      = 40.0
 ON_SAG_ACI_DEG  = 80.0
@@ -33,6 +47,8 @@ class SafeStopNode(Node):
         self.on_sag_mesafe  = float('inf')
         self.on_sol_mesafe  = float('inf')
         self.arka_mesafe    = float('inf')
+        self.spin_mesafe    = float('inf')   # nearest obstacle in any direction
+        self.in_corridor    = False          # long walls on both sides
         self.engel_durumu   = False
         self.geri_gidiliyor = False
         self.geri_timer     = None
@@ -60,6 +76,13 @@ class SafeStopNode(Node):
 
     def geri_git_baslat(self):
         if self.geri_gidiliyor:
+            return
+        # Do not start reversing if the rear is already blocked; just stay stopped
+        if self.arka_mesafe < ARKA_GUVENLI_MESAFE:
+            self.get_logger().warn(
+                'Rear is blocked, not reversing.',
+                throttle_duration_sec=0.5
+            )
             return
         self.geri_gidiliyor = True
         self.engel_durumu   = False
@@ -89,6 +112,7 @@ class SafeStopNode(Node):
         en_yakin_on_sag = float('inf')
         en_yakin_on_sol = float('inf')
         en_yakin_arka   = float('inf')
+        en_yakin_hepsi  = float('inf')
 
         for i, mesafe in enumerate(msg.ranges):
             aci = msg.angle_min + i * msg.angle_increment
@@ -100,19 +124,48 @@ class SafeStopNode(Node):
             if mesafe < msg.range_min or mesafe > msg.range_max:
                 continue
 
-            if abs(aci) <= on_pencere:
-                en_yakin_on = min(en_yakin_on, mesafe)
+            en_yakin_hepsi = min(en_yakin_hepsi, mesafe)
+
+            en_yakin_hepsi = min(en_yakin_hepsi, mesafe)
+
+            # Position of the point relative to the robot center (lidar frame = base_link orientation)
+            x = mesafe * math.cos(aci)
+            y = mesafe * math.sin(aci)
+            in_corridor = abs(y) <= ROBOT_HALF_WIDTH + CORRIDOR_MARGIN
+
+            # Front: only points inside the swept corridor count, not a wide wedge,
+            # so obstacles beside a passable gap (e.g. two cones) are ignored
+            if x > 0.0 and in_corridor:
+                en_yakin_on = min(en_yakin_on, x)
             if on_sag_min <= aci <= on_sag_max:
                 en_yakin_on_sag = min(en_yakin_on_sag, mesafe)
             if on_sol_min <= aci <= on_sol_max:
                 en_yakin_on_sol = min(en_yakin_on_sol, mesafe)
-            if abs(aci) >= arka_sinir:
-                en_yakin_arka = min(en_yakin_arka, mesafe)
+            # Rear: same corridor logic, distance measured backwards from the robot center
+            if x < 0.0 and in_corridor:
+                en_yakin_arka = min(en_yakin_arka, -x)
 
         self.on_mesafe     = en_yakin_on
         self.on_sag_mesafe = en_yakin_on_sag
         self.on_sol_mesafe = en_yakin_on_sol
         self.arka_mesafe   = en_yakin_arka
+        self.spin_mesafe   = en_yakin_hepsi
+
+        # Corridor detection: long walls on BOTH sides (a pair of cones is not a corridor)
+        left_x, right_x = [], []
+        for i, mesafe in enumerate(msg.ranges):
+            if not math.isfinite(mesafe) or mesafe < msg.range_min or mesafe > msg.range_max:
+                continue
+            aci = msg.angle_min + i * msg.angle_increment
+            px = mesafe * math.cos(aci)
+            py = mesafe * math.sin(aci)
+            if abs(px) <= SPIN_CLEARANCE_RADIUS and abs(py) <= SPIN_CLEARANCE_RADIUS:
+                (left_x if py > 0.0 else right_x).append(px)
+        self.in_corridor = (
+            len(left_x) >= 2 and len(right_x) >= 2
+            and max(left_x) - min(left_x) >= CORRIDOR_MIN_LENGTH
+            and max(right_x) - min(right_x) >= CORRIDOR_MIN_LENGTH
+        )
 
         if min(en_yakin_on, en_yakin_on_sag, en_yakin_on_sol) < GUVENLI_MESAFE:
             self.get_logger().warn(
@@ -129,6 +182,7 @@ class SafeStopNode(Node):
         arka_engel   = self.arka_mesafe   < ARKA_GUVENLI_MESAFE
         yavasla      = self.on_mesafe     < YAVASLA_MESAFE
         donmek_icin_yer_var = self.on_mesafe > DONMEK_ICIN_MIN_ON_MESAFE
+        dar_alan = self.in_corridor   # long walls on both sides: no room to rotate
 
         # Geri gitme modunda Nav2'yi yoksay
         if self.geri_gidiliyor:
@@ -222,15 +276,22 @@ class SafeStopNode(Node):
                     self.geri_git_baslat()
                 return
 
-        # Dar alanda spin engelle
-        if msg.linear.x == 0.0 and abs(msg.angular.z) > 0.1:
-            if on_sag_engel or on_sol_engel:
-                self.cmd_pub.publish(Twist())
+        # Rotation request in a tight space: rotating would swing the robot's corners
+        # into the walls, so back out straight instead (if the rear is free)
+        if abs(msg.linear.x) < 0.05 and abs(msg.angular.z) > 0.1 and dar_alan:
+            self.cmd_pub.publish(Twist())
+            if arka_engel:
                 self.get_logger().warn(
-                    'Dar alanda spin engellendi!',
+                    'Tight space and rear blocked - rotation blocked, waiting.',
                     throttle_duration_sec=0.5
                 )
-                return
+            else:
+                self.get_logger().warn(
+                    'Tight space - rotation blocked, reversing straight out.',
+                    throttle_duration_sec=0.5
+                )
+                self.geri_git_baslat()
+            return
 
         self.engel_durumu = False
         self.cmd_pub.publish(msg)
