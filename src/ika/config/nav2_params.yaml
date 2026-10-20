@@ -139,7 +139,18 @@ controller_server:
       yaw_goal_tolerance: 6.28
     # DWB parameters
     FollowPath:
-      plugin: "dwb_core::DWBLocalPlanner"
+      # Rotation shim: when the new path heads more than 45 deg away from the robot,
+      # rotate in place first (only if that rotation is collision free) and hand over
+      # to DWB once the heading is within 20 deg. If the rotation would collide
+      # (e.g. inside the narrow corridor), DWB keeps control.
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "dwb_core::DWBLocalPlanner"
+      angular_dist_threshold: 0.785
+      angular_disengage_threshold: 0.35
+      forward_sampling_distance: 1.0
+      rotate_to_heading_angular_vel: 0.7
+      max_angular_accel: 1.5
+      simulate_ahead_time: 1.0
       debug_trajectory_details: True
       min_vel_x: 0.0
       min_vel_y: 0.0
@@ -149,8 +160,6 @@ controller_server:
       min_speed_xy: 0.0
       max_speed_xy: 0.5
       min_speed_theta: 0.0
-      # Add high threshold velocity for turtlebot 3 issue.
-      # https://github.com/ROBOTIS-GIT/turtlebot3_simulations/issues/75
       acc_lim_x: 1.5
       acc_lim_y: 0.0
       acc_lim_theta: 3.2
@@ -170,11 +179,16 @@ controller_server:
       stateful: True
       # ObstacleFootprint checks the whole rectangular footprint, BaseObstacle only the center cell
       critics: ["Oscillation", "ObstacleFootprint", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      # Without a time reset the Oscillation critic forbids turning the other way for as
+      # long as the robot stands still, which can leave DWB with no valid trajectory
+      Oscillation.oscillation_reset_time: 1.0
       ObstacleFootprint.scale: 0.02
       PathAlign.scale: 32.0
-      PathAlign.forward_point_distance: 0.1
+      # Long robot (1.86 m): check alignment at a point ahead of the center so the
+      # whole body follows the path instead of swinging around obstacles
+      PathAlign.forward_point_distance: 0.5
       GoalAlign.scale: 24.0
-      GoalAlign.forward_point_distance: 0.1
+      GoalAlign.forward_point_distance: 0.5
       PathDist.scale: 32.0
       GoalDist.scale: 24.0
       RotateToGoal.scale: 32.0
@@ -196,9 +210,10 @@ local_costmap:
       # robot_radius: 0.95
       # Wheels (r=0.25 at x=±0.68) reach x=±0.93, outer wheel edge is at y=±0.55
       footprint: "[[0.93, 0.55], [0.93, -0.55], [-0.93, -0.55], [-0.93, 0.55]]"
-      # The lidar (0.65 m above ground) sees cone tips and barrier tops, which are narrower
-      # than the parts the wheels touch. The padding covers that and the skid-steer slip.
-      footprint_padding: 0.10
+      # The lidar (0.65 m above ground) sees cone tips and barrier tops. Jersey barrier
+      # bases are ~0.2 m wider on each side than at lidar height, so the padding matches
+      # that; rotations and arcs are only planned where the real base-level shape fits.
+      footprint_padding: 0.15
       plugins: ["voxel_layer", "inflation_layer"]
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
@@ -379,13 +394,14 @@ collision_monitor:
     base_shift_correction: True
     stop_pub_timeout: 2.0
     polygons: ["PolygonSlow", "FootprintApproach"]
-    # Slow down to 40% (linear and angular) when anything is within ~0.25-0.35 m
-    # of the padded footprint, so narrow gaps and tail swing happen slowly
+    # Slow down to 50% only when something is up to 1 m ahead of the front edge,
+    # within the band the robot drives through. Obstacles beside or behind the robot
+    # do not slow it down; FootprintApproach still handles a real collision course.
     PolygonSlow:
       type: "polygon"
       action_type: "slowdown"
-      points: [1.4, 0.9, 1.4, -0.9, -1.4, -0.9, -1.4, 0.9]
-      slowdown_ratio: 0.4
+      points: [1.93, 0.75, 1.93, -0.75, 0.93, -0.75, 0.93, 0.75]
+      slowdown_ratio: 0.5
       max_points: 3
       visualize: True
       polygon_pub_topic: "polygon_slowdown"
