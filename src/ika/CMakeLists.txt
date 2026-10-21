@@ -49,10 +49,18 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+# Occupancy maps for map_server (race localization)
+install(
+  DIRECTORY maps
+  DESTINATION share/${PROJECT_NAME}
+)
+
 install(PROGRAMS
   src/kup_hareket.py
   src/safe_stop_node.py
   src/proximity_guard_node.py
+  src/opponent_scan_node.py
+  src/race_manager_node.py
   src/kamera_mesafe.py
   DESTINATION lib/${PROJECT_NAME}
 )

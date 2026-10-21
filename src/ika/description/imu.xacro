@@ -30,9 +30,10 @@
             <update_rate>200</update_rate>
             <plugin name="imu_controller" filename="libgazebo_ros_imu_sensor.so">
                 <ros>
+                    <xacro:plugin_namespace/>
                     <argument>~/out:=imu/data</argument>
                 </ros>
-                <frame_name>imu_link</frame_name>
+                <frame_name>${frame_prefix}imu_link</frame_name>
                 <initial_orientation_as_reference>false</initial_orientation_as_reference>
             </plugin>
             <imu>

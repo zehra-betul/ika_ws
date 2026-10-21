@@ -1,6 +1,23 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ika_tracked">
 
+  <!-- robot_name empty (default): single robot, topics and TF frames exactly as before.
+       robot_name:=ika1 -> the Gazebo plugins publish under /ika1 and their TF frames get
+       the "ika1/" prefix; robot_state_publisher adds the same prefix with frame_prefix. -->
+  <xacro:arg name="robot_name" default=""/>
+  <!-- Chassis color as a Gazebo material name: Blue, Orange, Green, Red, Yellow -->
+  <xacro:arg name="chassis_color" default="Blue"/>
+
+  <xacro:property name="robot_name" value="$(arg robot_name)"/>
+  <xacro:property name="frame_prefix" value="${robot_name + '/' if robot_name else ''}"/>
+
+  <!-- ROS namespace of a Gazebo plugin, nothing for a single robot -->
+  <xacro:macro name="plugin_namespace">
+    <xacro:if value="${robot_name != ''}">
+      <namespace>/${robot_name}</namespace>
+    </xacro:if>
+  </xacro:macro>
+
   <xacro:include filename="ika_core.xacro"/>
   <xacro:include filename="gazebo_control.xacro"/>
   <xacro:include filename="lidar.xacro" />

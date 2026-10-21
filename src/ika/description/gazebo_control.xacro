@@ -25,6 +25,9 @@
 
     <gazebo>
         <plugin name="ika_diff_drive" filename="libgazebo_ros_diff_drive.so">
+            <ros>
+                <xacro:plugin_namespace/>
+            </ros>
             <update_rate>100</update_rate>
 
             <num_wheel_pairs>2</num_wheel_pairs>
@@ -47,8 +50,8 @@
             <publish_odom_tf>false</publish_odom_tf>
             <publish_wheel_tf>false</publish_wheel_tf>
 
-            <odometry_frame>odom</odometry_frame>
-            <robot_base_frame>base_footprint</robot_base_frame>
+            <odometry_frame>${frame_prefix}odom</odometry_frame>
+            <robot_base_frame>${frame_prefix}base_footprint</robot_base_frame>
             <command_topic>cmd_vel</command_topic>
         </plugin>
     </gazebo>

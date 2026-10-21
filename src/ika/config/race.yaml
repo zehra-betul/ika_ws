@@ -1,0 +1,30 @@
+# Race setup for trafik_isikli.world.
+# Poses are in Gazebo world coordinates: x and y in meters, yaw in radians.
+# The robots start facing -x, toward the cones of the start corridor.
+
+world: trafik_isikli.world
+# Occupancy map of the world (maps/ folder). It is in Gazebo world coordinates,
+# so the start poses below are also valid initial poses on the map.
+map: save_trafik_isikli.yaml
+
+# Top speed of the race robots [m/s]. The single robot setup (nav2_params.yaml) keeps
+# its 0.5 m/s; race_navigation.launch.py raises the limits only for the race.
+max_speed: 1.0
+
+robots:
+  # Side by side at the back of the start box (0.3 m to the barriers, 0.6 m between
+  # the robots). The first cone is in the left lane, so the robots merge before it.
+  - name: ika1
+    color: Blue
+    start: {x: 1.5, y: 0.85, yaw: 3.1415}
+  - name: ika2
+    color: Orange
+    start: {x: 1.5, y: -0.85, yaw: 3.1415}
+  # In line alternative: ika1 {x: 1.5, y: 0.0}, ika2 {x: -1.3, y: 0.0}
+
+finish:
+  # End of the wide corridor right of the narrow corridor (dead end at y = -31.5).
+  # A robot has finished when its center crosses the line. The winner keeps driving
+  # to the goal, so the next robot has room to stop behind it.
+  line: {x_min: 7.1, x_max: 10.6, y: -27.0}
+  goal: {x: 8.85, y: -29.5, yaw: -1.5708}
