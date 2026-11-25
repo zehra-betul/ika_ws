@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """
-Race manager: starts the race, watches the finish line and announces the result.
+Race manager: starts the race, lets faster robots overtake, watches the finish line and
+announces the result.
 
 1. Waits until every robot is localized and its Nav2 is ready.
-2. Optionally gives every robot a random top speed (Nav2 speed limit, in percent of
-   the tuned maximum), so the robots are not exactly equal.
-3. Counts down and sends the robots the finish goal one after another, start_interval
+2. Gives every robot a random top speed (Nav2 speed limit, in percent of max_speed).
+3. Counts down and sends the robots their goal one after another, start_interval
    seconds apart in a random order, so they do not block each other at the start.
-4. Follows the robots with TF (map -> <robot>/base_footprint). A robot has finished
-   when its center crosses the finish line. The winner keeps driving to the goal; every
-   other robot is stopped right after the line, so it does not run into the winner.
-5. A robot whose navigation gives up on the way (for example after waiting behind the
-   other robot for too long) gets its goal again, up to max_retries times.
-6. Prints the result and exits.
+4. Follows the robots with TF (map -> <robot>/base_footprint) and projects them onto
+   the track centerline of race.yaml, so it knows who is ahead and by how much.
+5. Overtaking: when the follower is faster and close behind the leader in an overtaking
+   zone of race.yaml, the leader keeps the lane it is in and the follower is sent
+   through the other lane. Where the lanes join again, the robot behind slows down for
+   a moment, so both do not squeeze into the corridor side by side.
+6. A robot has finished when its center crosses the finish line. The winner keeps
+   driving to the goal; every other robot is stopped right after the line.
+7. A robot whose navigation gives up on the way gets its goal again, up to
+   max_retries times. At the end the result is printed and the node exits.
 
 Run it once the race system is up (both "Managed nodes are active"):
     ros2 run ika race_manager_node.py --ros-args -p use_sim_time:=true
@@ -26,7 +30,8 @@ import rclpy
 import yaml
 from action_msgs.msg import GoalStatus
 from ament_index_python.packages import get_package_share_directory
-from nav2_msgs.action import NavigateToPose
+from geometry_msgs.msg import PoseStamped
+from nav2_msgs.action import NavigateThroughPoses
 from nav2_msgs.msg import SpeedLimit
 from rclpy.action import ActionClient
 from rclpy.node import Node
@@ -41,11 +46,9 @@ COUNTDOWN = 'COUNTDOWN'
 RACING = 'RACING'
 DONE = 'DONE'
 
-STEP_PERIOD = 0.1  # [s]
-
-
-def quaternion_from_yaw(yaw):
-    return math.sin(yaw / 2.0), math.cos(yaw / 2.0)
+STEP_PERIOD = 0.1        # [s]
+STANDINGS_PERIOD = 10.0  # [s]
+LEAD_HYSTERESIS = 0.5    # [m] the new leader must be this far ahead
 
 
 def crossed_finish_line(x, y, line):
@@ -57,23 +60,68 @@ def crossed_finish_line(x, y, line):
     return y <= line['y'] and line['x_min'] <= x <= line['x_max']
 
 
+def track_progress(x, y, centerline):
+    """Distance along the centerline to the point closest to (x, y)."""
+    best_distance = math.inf
+    best_progress = 0.0
+    start = 0.0
+    for (ax, ay), (bx, by) in zip(centerline, centerline[1:]):
+        dx, dy = bx - ax, by - ay
+        length = math.hypot(dx, dy)
+        t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (length * length)))
+        distance = math.hypot(x - (ax + t * dx), y - (ay + t * dy))
+        if distance < best_distance:
+            best_distance = distance
+            best_progress = start + t * length
+        start += length
+    return best_progress
+
+
+def distance_to_polyline(x, y, points):
+    best = math.inf
+    for (ax, ay), (bx, by) in zip(points, points[1:]):
+        dx, dy = bx - ax, by - ay
+        t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.hypot(x - (ax + t * dx), y - (ay + t * dy)))
+    return best
+
+
 class Racer:
     """State of one robot during the race."""
 
     def __init__(self, name, client):
         self.name = name
         self.client = client
+        self.goal_id = 0          # increases with every goal; older results are ignored
         self.goal_handle = None
-        self.goal_pending = False
         self.speed_percent = 100.0
-        self.finish_time = None   # seconds after the start
+        self.sent_limit = None
+        self.release_delay = 0.0  # seconds after GO when this robot gets its goal
+        self.released = False
+        self.position = None
+        self.progress = 0.0
+        self.finish_time = None   # seconds after GO
         self.place = None
         self.reached_goal = False
         self.stopped = False      # stopped after the line (not the winner)
         self.retries = 0
         self.dnf_reason = None
-        self.release_delay = 0.0  # seconds after GO when this robot gets its goal
-        self.released = False
+
+    @property
+    def racing(self):
+        return self.released and self.place is None and self.dnf_reason is None
+
+
+class OvertakingZone:
+
+    def __init__(self, config, centerline):
+        self.name = config['name']
+        self.lanes = [[tuple(point) for point in lane] for lane in config['lanes']]
+        lane_progress = [track_progress(x, y, centerline) for lane in self.lanes
+                         for x, y in lane]
+        self.start = min(lane_progress)
+        self.end = max(lane_progress)
+        self.used = False
 
 
 class RaceManager(Node):
@@ -89,8 +137,16 @@ class RaceManager(Node):
         # They are released one after another in a random order, this many seconds apart.
         self.start_interval = self.declare_parameter('start_interval', 2.0).value
         self.random_speed = self.declare_parameter('random_speed', True).value
-        self.speed_min = self.declare_parameter('speed_min_percent', 85.0).value
+        self.speed_min = self.declare_parameter('speed_min_percent', 65.0).value
         self.speed_max = self.declare_parameter('speed_max_percent', 100.0).value
+        # Overtaking: the follower must be at least this much faster [%] and at most
+        # overtake_gap meters behind the leader
+        self.min_speed_advantage = self.declare_parameter('min_speed_advantage', 5.0).value
+        self.overtake_gap = self.declare_parameter('overtake_gap', 6.0).value
+        # Where the lanes join, a robot less than merge_gap meters behind another one
+        # drives at yield_percent until the gap is larger
+        self.merge_gap = self.declare_parameter('merge_gap', 2.5).value
+        self.yield_percent = self.declare_parameter('yield_percent', 50.0).value
         self.max_retries = self.declare_parameter('max_retries', 5).value
         self.race_timeout = self.declare_parameter('race_timeout', 600.0).value
 
@@ -98,12 +154,19 @@ class RaceManager(Node):
             race = yaml.safe_load(f)
         self.finish_line = race['finish']['line']
         self.finish_goal = race['finish']['goal']
+        self.centerline = [tuple(point) for point in race.get('centerline', [])]
+        self.zones = []
+        if len(self.centerline) >= 2:
+            self.zones = [OvertakingZone(zone, self.centerline)
+                          for zone in race.get('overtaking_zones', [])]
+        else:
+            self.get_logger().warn('No centerline in the race config: no overtaking.')
 
         self.racers = []
         self.speed_pubs = {}
         for robot in race['robots']:
             name = robot['name']
-            client = ActionClient(self, NavigateToPose, f'/{name}/navigate_to_pose')
+            client = ActionClient(self, NavigateThroughPoses, f'/{name}/navigate_through_poses')
             self.racers.append(Racer(name, client))
             self.speed_pubs[name] = self.create_publisher(SpeedLimit, f'/{name}/speed_limit', 10)
 
@@ -115,12 +178,15 @@ class RaceManager(Node):
         self.start_time = None
         self.last_count = None
         self.last_speed_publish = None
+        self.last_standings = 0.0
+        self.leader = None
         self.done = False
 
         self.create_timer(STEP_PERIOD, self.step)
+        zones = ', '.join(f'{z.name} ({z.start:.0f}-{z.end:.0f} m)' for z in self.zones)
         self.get_logger().info(
-            f'Race manager ready, racers: {[r.name for r in self.racers]}. '
-            'Waiting for localization and Nav2...')
+            f'Race manager ready, racers: {[r.name for r in self.racers]}, '
+            f'overtaking zones: {zones or "none"}. Waiting for localization and Nav2...')
 
     # ------------------------------------------------------------------ helpers
 
@@ -137,60 +203,92 @@ class RaceManager(Node):
             return None
         return tf.transform.translation.x, tf.transform.translation.y
 
-    def finish_goal_msg(self):
-        goal = NavigateToPose.Goal()
-        goal.pose.header.frame_id = 'map'
-        goal.pose.pose.position.x = float(self.finish_goal['x'])
-        goal.pose.pose.position.y = float(self.finish_goal['y'])
-        qz, qw = quaternion_from_yaw(float(self.finish_goal['yaw']))
-        goal.pose.pose.orientation.z = qz
-        goal.pose.pose.orientation.w = qw
-        return goal
+    def pose_msg(self, x, y, yaw):
+        pose = PoseStamped()
+        pose.header.frame_id = 'map'
+        pose.pose.position.x = float(x)
+        pose.pose.position.y = float(y)
+        pose.pose.orientation.z = math.sin(yaw / 2.0)
+        pose.pose.orientation.w = math.cos(yaw / 2.0)
+        return pose
 
-    def publish_speed_limits(self):
+    def standings(self):
+        """Robots still racing, the one furthest along the track first."""
+        return sorted((r for r in self.racers if r.racing),
+                      key=lambda r: r.progress, reverse=True)
+
+    # ------------------------------------------------------------------ speed
+
+    def target_limit(self, racer):
+        """Top speed of a robot now: its race speed, lower while it gives way."""
+        limit = racer.speed_percent
+        ahead = [r for r in self.racers
+                 if r is not racer and r.racing and r.progress > racer.progress]
+        for zone in self.zones:
+            in_merge = zone.end - 1.0 <= racer.progress <= zone.end + 6.0
+            close_ahead = any(0.0 < r.progress - racer.progress < self.merge_gap for r in ahead)
+            if in_merge and close_ahead:
+                limit = min(limit, self.yield_percent)
+        return limit
+
+    def update_speed_limits(self, force=False):
         for racer in self.racers:
+            limit = self.target_limit(racer) if racer.racing else racer.speed_percent
+            if not force and limit == racer.sent_limit:
+                continue
+            if racer.sent_limit is not None and limit < racer.sent_limit:
+                self.get_logger().info(f'{racer.name} gives way where the lanes join.')
             msg = SpeedLimit()
             msg.header.stamp = self.get_clock().now().to_msg()
             msg.header.frame_id = 'map'
             msg.percentage = True
-            msg.speed_limit = racer.speed_percent
+            msg.speed_limit = limit
             self.speed_pubs[racer.name].publish(msg)
+            racer.sent_limit = limit
 
     # ------------------------------------------------------------------ goals
 
-    def send_goal(self, racer):
-        racer.goal_pending = True
-        future = racer.client.send_goal_async(self.finish_goal_msg())
-        future.add_done_callback(lambda f, r=racer: self.goal_response(r, f))
+    def send_goal(self, racer, points=()):
+        """Send the robot through the given (x, y) points and then to the finish goal."""
+        racer.goal_id += 1
+        goal_id = racer.goal_id
 
-    def goal_response(self, racer, future):
-        racer.goal_pending = False
+        finish = (self.finish_goal['x'], self.finish_goal['y'])
+        goal = NavigateThroughPoses.Goal()
+        route = list(points) + [finish]
+        for (x, y), (nx, ny) in zip(route, route[1:]):
+            goal.poses.append(self.pose_msg(x, y, math.atan2(ny - y, nx - x)))
+        goal.poses.append(self.pose_msg(finish[0], finish[1], self.finish_goal['yaw']))
+
+        future = racer.client.send_goal_async(goal)
+        future.add_done_callback(lambda f: self.goal_response(racer, goal_id, f))
+
+    def goal_response(self, racer, goal_id, future):
+        if goal_id != racer.goal_id:
+            return  # a newer goal was sent meanwhile
         goal_handle = future.result()
         if not goal_handle.accepted:
-            self.get_logger().warn(f'{racer.name}: goal rejected.')
             self.handle_failure(racer, 'goal rejected')
             return
         racer.goal_handle = goal_handle
+        if racer.stopped:
+            goal_handle.cancel_goal_async()
+            return
         goal_handle.get_result_async().add_done_callback(
-            lambda f, r=racer, h=goal_handle: self.goal_result(r, h, f))
+            lambda f: self.goal_result(racer, goal_id, f))
 
-    def goal_result(self, racer, goal_handle, future):
-        if goal_handle is not racer.goal_handle:
-            return  # result of an older goal
+    def goal_result(self, racer, goal_id, future):
+        if goal_id != racer.goal_id:
+            return  # result of a replaced goal
         status = future.result().status
         if status == GoalStatus.STATUS_SUCCEEDED:
             racer.reached_goal = True
-            if racer.place is None:
-                self.get_logger().warn(f'{racer.name}: reached the goal without crossing the line?')
         elif status == GoalStatus.STATUS_ABORTED:
             self.handle_failure(racer, 'navigation aborted')
         # CANCELED: stopped by this node after the finish line
 
     def handle_failure(self, racer, reason):
-        if self.state != RACING or racer.stopped or racer.dnf_reason:
-            return
-        # The winner also keeps its goal, so it drives on and leaves room behind the line
-        if racer.place is not None and racer.reached_goal:
+        if self.state != RACING or racer.stopped or racer.dnf_reason or racer.reached_goal:
             return
         if racer.retries >= self.max_retries:
             racer.dnf_reason = reason
@@ -233,7 +331,7 @@ class RaceManager(Node):
             if self.random_speed:
                 racer.speed_percent = round(random.uniform(self.speed_min, self.speed_max), 1)
             self.get_logger().info(f'{racer.name}: top speed {racer.speed_percent:.1f} %')
-        self.publish_speed_limits()
+        self.update_speed_limits(force=True)
 
         self.state = COUNTDOWN
         self.state_since = self.get_clock().now()
@@ -262,16 +360,39 @@ class RaceManager(Node):
             if not racer.released and self.race_time() >= racer.release_delay:
                 racer.released = True
                 self.send_goal(racer)
-        # The controller may have started after the first speed limit message
-        if self.seconds_since(self.last_speed_publish) > 1.0:
-            self.publish_speed_limits()
-            self.last_speed_publish = self.get_clock().now()
 
         for racer in self.racers:
-            if racer.place is not None or racer.dnf_reason:
-                continue
             position = self.robot_position(racer.name)
-            if position is None or not crossed_finish_line(*position, self.finish_line):
+            if position is not None:
+                racer.position = position
+                if self.centerline:
+                    racer.progress = track_progress(*position, self.centerline)
+
+        self.check_finish()
+        self.report_lead_changes()
+        self.check_overtakes()
+
+        force = self.seconds_since(self.last_speed_publish) > 1.0
+        self.update_speed_limits(force=force)
+        if force:
+            self.last_speed_publish = self.get_clock().now()
+
+        if self.race_time() > self.race_timeout:
+            for racer in self.racers:
+                if racer.place is None and not racer.dnf_reason:
+                    racer.dnf_reason = 'race timeout'
+                    self.stop(racer)
+
+        if all(r.place is not None or r.dnf_reason for r in self.racers):
+            self.print_result()
+            self.state = DONE
+            self.state_since = self.get_clock().now()
+
+    def check_finish(self):
+        for racer in self.racers:
+            if not racer.racing or racer.position is None:
+                continue
+            if not crossed_finish_line(*racer.position, self.finish_line):
                 continue
 
             racer.finish_time = self.race_time()
@@ -285,19 +406,59 @@ class RaceManager(Node):
                     'stopping it behind the line.')
                 self.stop(racer)
 
-        if self.race_time() > self.race_timeout:
-            for racer in self.racers:
-                if racer.place is None and not racer.dnf_reason:
-                    racer.dnf_reason = 'race timeout'
-                    self.stop(racer)
+    def report_lead_changes(self):
+        order = self.standings()
+        if len(order) < 2 or not all(r.released for r in self.racers):
+            return
+        if self.leader is None:
+            self.leader = order[0]
+        elif order[0] is not self.leader and self.leader.racing:
+            if order[0].progress > self.leader.progress + LEAD_HYSTERESIS:
+                self.get_logger().info(f'>>> {order[0].name} takes the lead from '
+                                       f'{self.leader.name}! <<<')
+                self.leader = order[0]
 
-        if all(r.place is not None or r.dnf_reason for r in self.racers):
-            self.print_result()
-            self.state = DONE
-            self.state_since = self.get_clock().now()
+        if self.race_time() - self.last_standings >= STANDINGS_PERIOD:
+            self.last_standings = self.race_time()
+            text = ', '.join(
+                f'{i + 1}. {r.name} ({order[0].progress - r.progress:+.1f} m)' if i
+                else f'1. {r.name} ({r.progress:.0f} m)' for i, r in enumerate(order))
+            self.get_logger().info(f'[{self.race_time():.0f} s] {text}')
+
+    def check_overtakes(self):
+        order = self.standings()
+        for leader, follower in zip(order, order[1:]):
+            gap = leader.progress - follower.progress
+            for zone in self.zones:
+                if zone.used:
+                    continue
+                if not zone.start - 3.0 <= leader.progress <= zone.end - 8.0:
+                    continue
+                if gap > self.overtake_gap:
+                    continue
+                if follower.speed_percent - leader.speed_percent < self.min_speed_advantage:
+                    continue
+                self.start_overtake(zone, leader, follower)
+
+    def start_overtake(self, zone, leader, follower):
+        zone.used = True
+        # The leader keeps the lane it is closest to, the follower takes the other one
+        lanes = sorted(zone.lanes, key=lambda lane: distance_to_polyline(*leader.position, lane))
+        leader_lane, follower_lane = lanes[0], lanes[1]
+
+        def ahead_of(racer, lane):
+            return [(x, y) for x, y in lane
+                    if track_progress(x, y, self.centerline) > racer.progress + 1.0]
+
+        self.send_goal(leader, ahead_of(leader, leader_lane))
+        self.send_goal(follower, ahead_of(follower, follower_lane))
+        self.get_logger().info(
+            f'>>> {follower.name} ({follower.speed_percent:.0f} %) attacks {leader.name} '
+            f'({leader.speed_percent:.0f} %) in the {zone.name}! <<<')
 
     def print_result(self):
-        winner_time = min((r.finish_time for r in self.racers if r.finish_time), default=None)
+        winner_time = min((r.finish_time for r in self.racers if r.finish_time is not None),
+                          default=None)
         lines = ['', '======== RACE RESULT ========']
         ranked = sorted(self.racers, key=lambda r: (r.place is None, r.place or 0))
         for racer in ranked:

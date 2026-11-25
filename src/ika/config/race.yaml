@@ -28,3 +28,25 @@ finish:
   # to the goal, so the next robot has room to stop behind it.
   line: {x_min: 7.1, x_max: 10.6, y: -27.0}
   goal: {x: 8.85, y: -29.5, yaw: -1.5708}
+
+# Track centerline from the start to the finish goal. The race manager projects the
+# robots onto it to know who is ahead and by how much (progress along the track).
+centerline:
+  - [1.5, 0.0]       # start box
+  - [-10.5, 0.0]     # end of the start corridor
+  - [-17.2, -6.0]    # bottom corridor
+  - [-17.2, -14.9]   # corner into the middle corridor
+  - [-1.0, -14.9]    # middle corridor, through the barrels
+  - [1.15, -14.85]
+  - [7.6, -21.35]    # diagonal up to the junction
+  - [8.85, -24.0]    # entry of the finish corridor
+  - [8.85, -29.5]    # finish goal
+
+# Overtaking zones. The barrels in the middle corridor split it into a left and a
+# right lane. When a faster robot comes close behind the leader here, the leader keeps
+# the lane it is in and the faster robot takes the other one to pass.
+overtaking_zones:
+  - name: middle corridor
+    lanes:
+      - [[-14.0, -13.5], [-8.0, -13.5], [-2.3, -13.5], [0.5, -13.6]]   # left lane
+      - [[-14.0, -16.3], [-8.0, -16.3], [-2.3, -16.3], [0.5, -16.2]]   # right lane
