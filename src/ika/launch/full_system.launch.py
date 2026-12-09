@@ -76,8 +76,8 @@ def generate_launch_description():
             arguments=[
                 '-topic', 'robot_description',
                 '-entity', 'my_bot',
-                '-x', '1.5',
-                '-y', '0',
+                '-x', '-2.5',
+                '-y', '6.8',
                 '-z', '0.5',
                 '-Y', '3.1415',
             ],
