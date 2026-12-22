@@ -47,12 +47,7 @@ ROBOT_FRAMES = {'odom', 'base_link', 'base_footprint'}
 # Absolute topics shared by all robots; every other absolute topic gets "/<robot_name>"
 SHARED_TOPICS = {'/map'}
 
-# The lifecycle manager calls the lifecycle services of the Nav2 nodes and waits for the
-# answers without a timeout. When it starts together with the nodes, Fast DDS may not have
-# discovered both directions of a service yet and drops an answer ("failed to send
-# response ... (timeout)"), so the bringup hangs. Starting the manager a few seconds after
-# the nodes, and the robots one after another, gives the discovery time to finish.
-LIFECYCLE_MANAGER_DELAY = 5.0
+# Starting the robots one after another keeps the CPU load of the startup lower
 ROBOT_START_INTERVAL = 5.0
 
 
@@ -92,6 +87,26 @@ def apply_race_speed(params, max_speed):
     local['height'] = size
 
 
+def write_robot_bt(robot_name):
+    """Default NavigateThroughPoses behavior tree with the base frame of one robot.
+
+    RemovePassedGoals looks up the frame "base_link" unless the tree names another one.
+    That frame does not exist here, so every plan of the namespaced robots would fail.
+    """
+    source = os.path.join(
+        get_package_share_directory('nav2_bt_navigator'), 'behavior_trees',
+        'navigate_through_poses_w_replanning_and_recovery.xml')
+    with open(source) as f:
+        tree = f.read()
+    tree = tree.replace(
+        '<RemovePassedGoals ',
+        f'<RemovePassedGoals robot_base_frame="{robot_name}/base_link" ')
+    path = os.path.join(tempfile.gettempdir(), f'ika_race_{robot_name}_through_poses.xml')
+    with open(path, 'w') as f:
+        f.write(tree)
+    return path
+
+
 def write_robot_params(nav2_params, robot_name, max_speed=None):
     """Write the Nav2 parameter file of one robot and return its path."""
     params = namespace_params(nav2_params, robot_name)
@@ -103,6 +118,9 @@ def write_robot_params(nav2_params, robot_name, max_speed=None):
     params['global_costmap']['global_costmap']['ros__parameters']['map_topic'] = '/map'
     smoother = params.setdefault('smoother_server', {}).setdefault('ros__parameters', {})
     smoother['robot_base_frame'] = f'{robot_name}/base_link'
+
+    params['bt_navigator']['ros__parameters']['default_nav_through_poses_bt_xml'] = (
+        write_robot_bt(robot_name))
 
     # Opponents (see opponent_scan_node.py): the local costmap and the collision monitor
     # use the scan with the other robots added. The global costmap keeps the raw scan, so
@@ -182,21 +200,7 @@ def robot_nodes(robot_name, params_file, race_robots):
         ),
         # Safety layer: cmd_vel_guarded -> footprint approach check -> cmd_vel
         nav2_node('nav2_collision_monitor', 'collision_monitor'),
-        TimerAction(
-            period=LIFECYCLE_MANAGER_DELAY,
-            actions=[Node(
-                package='nav2_lifecycle_manager',
-                executable='lifecycle_manager',
-                name='lifecycle_manager_navigation',
-                namespace=robot_name,
-                output='screen',
-                parameters=[{
-                    'use_sim_time': True,
-                    'autostart': True,
-                    'node_names': LIFECYCLE_NODES,
-                }],
-            )],
-        ),
+
     ]
 
 
@@ -214,6 +218,18 @@ def launch_setup(context, *args, **kwargs):
             period=index * ROBOT_START_INTERVAL,
             actions=robot_nodes(name, params_file, race_robots),
         ))
+
+    # Activates the nodes one after another (see lifecycle_starter_node.py)
+    actions.append(Node(
+        package=PACKAGE_NAME,
+        executable='lifecycle_starter_node.py',
+        name='navigation_starter',
+        output='screen',
+        parameters=[{
+            'node_names': [f'{name}/{node}' for name in race_robots for node in LIFECYCLE_NODES],
+            'ready_message': 'Navigation is ready, the race manager can be started.',
+        }],
+    ))
     return actions
 
 

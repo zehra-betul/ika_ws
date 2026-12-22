@@ -1,0 +1,642 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-22-21-51-59-115893-zehra-13189
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Start grid lottery: ika1 at (-5.5, 7.2), ika2 at (-2.5, 6.4)
+[INFO] [gzserver-1]: process started with pid [13191]
+[INFO] [gzclient-2]: process started with pid [13193]
+[INFO] [robot_state_publisher-3]: process started with pid [13195]
+[INFO] [joint_state_publisher-4]: process started with pid [13197]
+[INFO] [spawn_entity.py-5]: process started with pid [13199]
+[INFO] [ekf_node-6]: process started with pid [13201]
+[INFO] [robot_state_publisher-7]: process started with pid [13203]
+[INFO] [joint_state_publisher-8]: process started with pid [13205]
+[INFO] [spawn_entity.py-9]: process started with pid [13207]
+[INFO] [ekf_node-10]: process started with pid [13209]
+[robot_state_publisher-7] [INFO] [1797976319.766015669] [ika2.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-7] [INFO] [1797976319.768799689] [ika2.robot_state_publisher]: got segment base_link
+[robot_state_publisher-7] [INFO] [1797976319.768824883] [ika2.robot_state_publisher]: got segment chassis
+[robot_state_publisher-7] [INFO] [1797976319.768832843] [ika2.robot_state_publisher]: got segment front_camera_link
+[robot_state_publisher-7] [INFO] [1797976319.768838790] [ika2.robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-7] [INFO] [1797976319.768843913] [ika2.robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-7] [INFO] [1797976319.768848573] [ika2.robot_state_publisher]: got segment imu_link
+[robot_state_publisher-7] [INFO] [1797976319.768853399] [ika2.robot_state_publisher]: got segment laser_frame
+[robot_state_publisher-7] [INFO] [1797976319.768858378] [ika2.robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-7] [INFO] [1797976319.768863465] [ika2.robot_state_publisher]: got segment rear_right_wheel
+[robot_state_publisher-3] [INFO] [1797976319.774799164] [ika1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1797976319.774950333] [ika1.robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1797976319.774960977] [ika1.robot_state_publisher]: got segment chassis
+[robot_state_publisher-3] [INFO] [1797976319.774967083] [ika1.robot_state_publisher]: got segment front_camera_link
+[robot_state_publisher-3] [INFO] [1797976319.774972352] [ika1.robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-3] [INFO] [1797976319.774976703] [ika1.robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-3] [INFO] [1797976319.774981603] [ika1.robot_state_publisher]: got segment imu_link
+[robot_state_publisher-3] [INFO] [1797976319.774986331] [ika1.robot_state_publisher]: got segment laser_frame
+[robot_state_publisher-3] [INFO] [1797976319.774990697] [ika1.robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-3] [INFO] [1797976319.774995570] [ika1.robot_state_publisher]: got segment rear_right_wheel
+[spawn_entity.py-9] [INFO] [1797976320.024368959] [ika2.spawn_entity]: Spawn Entity started
+[spawn_entity.py-9] [INFO] [1797976320.024730549] [ika2.spawn_entity]: Loading entity published on topic /ika2/robot_description
+[spawn_entity.py-9] [INFO] [1797976320.026782019] [ika2.spawn_entity]: Waiting for entity xml on /ika2/robot_description
+[spawn_entity.py-9] [INFO] [1797976320.038150802] [ika2.spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-9] [INFO] [1797976320.038449114] [ika2.spawn_entity]: Waiting for service /spawn_entity
+[joint_state_publisher-4] [INFO] [1797976320.042990769] [ika1.joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[joint_state_publisher-8] [INFO] [1797976320.044469983] [ika2.joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[spawn_entity.py-5] [INFO] [1797976320.084424347] [ika1.spawn_entity]: Spawn Entity started
+[spawn_entity.py-5] [INFO] [1797976320.084768147] [ika1.spawn_entity]: Loading entity published on topic /ika1/robot_description
+[spawn_entity.py-5] [INFO] [1797976320.086680852] [ika1.spawn_entity]: Waiting for entity xml on /ika1/robot_description
+[spawn_entity.py-5] [INFO] [1797976320.098376169] [ika1.spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-5] [INFO] [1797976320.098644722] [ika1.spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] ALSA lib pcm_dmix.c:1032:(snd_pcm_dmix_open) unable to open slave
+[gzserver-1] AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[spawn_entity.py-9] [INFO] [1797976324.050817431] [ika2.spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-5] [INFO] [1797976324.109879256] [ika1.spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [WARN] [1797976324.236410634] [rcl]: Found remap rule '~/out:=imu/data'. This syntax is deprecated. Use '--ros-args --remap ~/out:=imu/data' instead.
+[gzserver-1] [WARN] [1797976324.243365721] [rcl]: Found remap rule '~/out:=imu/data'. This syntax is deprecated. Use '--ros-args --remap ~/out:=imu/data' instead.
+[spawn_entity.py-9] [INFO] [1797976324.333510618] [ika2.spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [ika2]
+[gzserver-1] [WARN] [1797976324.347176966] [rcl]: Found remap rule '~/out:=scan'. This syntax is deprecated. Use '--ros-args --remap ~/out:=scan' instead.
+[gzserver-1] [WARN] [1797976324.363771899] [rcl]: Found remap rule '~/out:=scan'. This syntax is deprecated. Use '--ros-args --remap ~/out:=scan' instead.
+[gzserver-1] [INFO] [1797976324.463369806] [ika2.ika_diff_drive]: Wheel pair 1 separation set to [0.950000m]
+[gzserver-1] [INFO] [1797976324.463733349] [ika2.ika_diff_drive]: Wheel pair 2 separation set to [0.950000m]
+[gzserver-1] [INFO] [1797976324.463751381] [ika2.ika_diff_drive]: Wheel pair 1 diameter set to [0.500000m]
+[gzserver-1] [INFO] [1797976324.463763804] [ika2.ika_diff_drive]: Wheel pair 2 diameter set to [0.500000m]
+[gzserver-1] [INFO] [1797976324.465301283] [ika2.ika_diff_drive]: Subscribed to [/ika2/cmd_vel]
+[gzserver-1] [INFO] [1797976324.468250098] [ika2.ika_diff_drive]: Advertise odometry on [/ika2/odom]
+[INFO] [spawn_entity.py-9]: process has finished cleanly [pid 13207]
+[gzserver-1] [WARN] [1797976324.735323620] [rcl]: Found remap rule '~/out:=imu/data'. This syntax is deprecated. Use '--ros-args --remap ~/out:=imu/data' instead.
+[gzserver-1] [WARN] [1797976324.743502124] [rcl]: Found remap rule '~/out:=imu/data'. This syntax is deprecated. Use '--ros-args --remap ~/out:=imu/data' instead.
+[gzserver-1] [WARN] [1797976324.808597453] [rcl]: Found remap rule '~/out:=scan'. This syntax is deprecated. Use '--ros-args --remap ~/out:=scan' instead.
+[spawn_entity.py-5] [INFO] [1797976324.812494383] [ika1.spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [ika1]
+[gzserver-1] [WARN] [1797976324.813509756] [rcl]: Found remap rule '~/out:=scan'. This syntax is deprecated. Use '--ros-args --remap ~/out:=scan' instead.
+[gzserver-1] [INFO] [1797976324.917444095] [ika1.ika_diff_drive]: Wheel pair 1 separation set to [0.950000m]
+[gzserver-1] [INFO] [1797976324.917544814] [ika1.ika_diff_drive]: Wheel pair 2 separation set to [0.950000m]
+[gzserver-1] [INFO] [1797976324.917561536] [ika1.ika_diff_drive]: Wheel pair 1 diameter set to [0.500000m]
+[gzserver-1] [INFO] [1797976324.917573222] [ika1.ika_diff_drive]: Wheel pair 2 diameter set to [0.500000m]
+[gzserver-1] [INFO] [1797976324.918033059] [ika1.ika_diff_drive]: Subscribed to [/ika1/cmd_vel]
+[gzserver-1] [INFO] [1797976324.918601404] [ika1.ika_diff_drive]: Advertise odometry on [/ika1/odom]
+[INFO] [spawn_entity.py-5]: process has finished cleanly [pid 13199]
+[INFO] [map_server-11]: process started with pid [13496]
+[INFO] [amcl-12]: process started with pid [13498]
+[INFO] [amcl-13]: process started with pid [13500]
+[INFO] [lifecycle_starter_node.py-14]: process started with pid [13502]
+[amcl-13] [INFO] [1797976325.833850608] [ika2.amcl]: 
+[amcl-13] 	amcl lifecycle node launched. 
+[amcl-13] 	Waiting on external lifecycle transitions to activate
+[amcl-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1797976325.834521751] [ika1.amcl]: 
+[amcl-12] 	amcl lifecycle node launched. 
+[amcl-12] 	Waiting on external lifecycle transitions to activate
+[amcl-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [INFO] [1797976325.835241774] [ika1.amcl]: Creating
+[map_server-11] [INFO] [1797976325.836403015] [map_server]: 
+[map_server-11] 	map_server lifecycle node launched. 
+[map_server-11] 	Waiting on external lifecycle transitions to activate
+[map_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1797976325.836593990] [map_server]: Creating
+[amcl-13] [INFO] [1797976325.836780559] [ika2.amcl]: Creating
+[map_server-11] [INFO] [1797976327.086390300] [map_server]: Configuring
+[map_server-11] [INFO] [1797976327.086576209] [map_io]: Loading yaml file: /work/install/ika/share/ika/maps/raceParkurSave.yaml
+[map_server-11] [INFO] [1797976327.087319848] [map_io]: resolution: 0.05
+[map_server-11] [INFO] [1797976327.087345705] [map_io]: origin[0]: -15.9
+[map_server-11] [INFO] [1797976327.087357576] [map_io]: origin[1]: -9.42
+[map_server-11] [INFO] [1797976327.087367216] [map_io]: origin[2]: 0
+[map_server-11] [INFO] [1797976327.087376475] [map_io]: free_thresh: 0.25
+[map_server-11] [INFO] [1797976327.087385371] [map_io]: occupied_thresh: 0.65
+[map_server-11] [INFO] [1797976327.087395600] [map_io]: mode: trinary
+[map_server-11] [INFO] [1797976327.087405929] [map_io]: negate: 0
+[map_server-11] [INFO] [1797976327.087974575] [map_io]: Loading image_file: /work/install/ika/share/ika/maps/raceParkurSave.pgm
+[map_server-11] [INFO] [1797976327.122462781] [map_io]: Read map /work/install/ika/share/ika/maps/raceParkurSave.pgm: 644 X 369 map @ 0.05 m/cell
+[map_server-11] [INFO] [1797976327.129954791] [map_server]: Activating
+[map_server-11] [INFO] [1797976327.130526747] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_starter_node.py-14] [INFO] [1797976327.149693743] [localization_starter]: map_server is active.
+[amcl-12] [INFO] [1797976327.152716816] [ika1.amcl]: Configuring
+[amcl-12] [INFO] [1797976327.152868739] [ika1.amcl]: initTransforms
+[amcl-12] [INFO] [1797976327.161954511] [ika1.amcl]: initPubSub
+[amcl-12] [INFO] [1797976327.166541102] [ika1.amcl]: Subscribed to map topic.
+[amcl-12] [INFO] [1797976327.170490916] [ika1.amcl]: Activating
+[amcl-12] [INFO] [1797976327.170535315] [ika1.amcl]: initialPoseReceived
+[amcl-12] [INFO] [1797976327.170628576] [ika1.amcl]: Setting pose (2462.965000): -5.500 7.200 -3.142
+[amcl-12] [INFO] [1797976327.171335969] [ika1.amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_starter_node.py-14] [INFO] [1797976327.174034899] [localization_starter]: ika1/amcl is active.
+[amcl-13] [INFO] [1797976327.176376412] [ika2.amcl]: Configuring
+[amcl-13] [INFO] [1797976327.176583066] [ika2.amcl]: initTransforms
+[amcl-12] [INFO] [1797976327.178296080] [ika1.amcl]: Received a 644 X 369 map @ 0.050 m/pix
+[amcl-13] [INFO] [1797976327.192391876] [ika2.amcl]: initPubSub
+[amcl-13] [INFO] [1797976327.200799658] [ika2.amcl]: Subscribed to map topic.
+[amcl-13] [INFO] [1797976327.207125934] [ika2.amcl]: Activating
+[amcl-13] [INFO] [1797976327.207219243] [ika2.amcl]: initialPoseReceived
+[amcl-13] [INFO] [1797976327.207359256] [ika2.amcl]: Setting pose (2462.965000): -2.500 6.400 -3.142
+[amcl-13] [INFO] [1797976327.208263241] [ika2.amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-13] [INFO] [1797976327.211966810] [ika2.amcl]: Received a 644 X 369 map @ 0.050 m/pix
+[lifecycle_starter_node.py-14] [INFO] [1797976327.220234809] [localization_starter]: ika2/amcl is active.
+[lifecycle_starter_node.py-14] [INFO] [1797976327.220692102] [localization_starter]: >>> Map and localization are ready. <<<
+[amcl-12] [INFO] [1797976327.334470465] [ika1.amcl]: createLaserObject
+[amcl-13] [INFO] [1797976327.334849327] [ika2.amcl]: createLaserObject
+[INFO] [lifecycle_starter_node.py-14]: process has finished cleanly [pid 13502]
+[INFO] [rviz2-15]: process started with pid [13573]
+[rviz2-15] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[amcl-12] [INFO] [1797976328.160294429] [ika1.amcl]: Message Filter dropping message: frame 'ika1/laser_frame' at time 2463.016 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-15] [INFO] [1797976328.353591863] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-15] [INFO] [1797976328.353865471] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-15] [INFO] [1797976328.382493192] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-15] [INFO] [1797976328.918856446] [rviz2]: Trying to create a map of size 644 x 369 using 1 swatches
+[INFO] [lifecycle_starter_node.py-16]: process started with pid [13601]
+[INFO] [controller_server-17]: process started with pid [13603]
+[INFO] [smoother_server-18]: process started with pid [13605]
+[INFO] [planner_server-19]: process started with pid [13607]
+[INFO] [behavior_server-20]: process started with pid [13609]
+[INFO] [bt_navigator-21]: process started with pid [13611]
+[INFO] [waypoint_follower-22]: process started with pid [13613]
+[INFO] [velocity_smoother-23]: process started with pid [13615]
+[INFO] [opponent_scan_node.py-24]: process started with pid [13617]
+[INFO] [proximity_guard_node.py-25]: process started with pid [13619]
+[INFO] [collision_monitor-26]: process started with pid [13621]
+[collision_monitor-26] [INFO] [1797976329.870851790] [ika1.collision_monitor]: 
+[collision_monitor-26] 	collision_monitor lifecycle node launched. 
+[collision_monitor-26] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-26] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-20] [INFO] [1797976329.885279028] [ika1.behavior_server]: 
+[behavior_server-20] 	behavior_server lifecycle node launched. 
+[behavior_server-20] 	Waiting on external lifecycle transitions to activate
+[behavior_server-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-22] [INFO] [1797976329.914103452] [ika1.waypoint_follower]: 
+[waypoint_follower-22] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-22] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-22] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-22] [INFO] [1797976329.914652591] [ika1.waypoint_follower]: Creating
+[planner_server-19] [INFO] [1797976329.927180110] [ika1.planner_server]: 
+[planner_server-19] 	planner_server lifecycle node launched. 
+[planner_server-19] 	Waiting on external lifecycle transitions to activate
+[planner_server-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-19] [INFO] [1797976329.929024012] [ika1.planner_server]: Creating
+[smoother_server-18] [INFO] [1797976329.948072390] [ika1.smoother_server]: 
+[smoother_server-18] 	smoother_server lifecycle node launched. 
+[smoother_server-18] 	Waiting on external lifecycle transitions to activate
+[smoother_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-18] [INFO] [1797976329.950050195] [ika1.smoother_server]: Creating smoother server
+[velocity_smoother-23] [INFO] [1797976329.964083155] [ika1.velocity_smoother]: 
+[velocity_smoother-23] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-23] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-23] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-17] [INFO] [1797976329.991643496] [ika1.controller_server]: 
+[controller_server-17] 	controller_server lifecycle node launched. 
+[controller_server-17] 	Waiting on external lifecycle transitions to activate
+[controller_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-19] [INFO] [1797976330.002935578] [ika1.global_costmap.global_costmap]: 
+[planner_server-19] 	global_costmap lifecycle node launched. 
+[planner_server-19] 	Waiting on external lifecycle transitions to activate
+[planner_server-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-19] [INFO] [1797976330.003462820] [ika1.global_costmap.global_costmap]: Creating Costmap
+[controller_server-17] [INFO] [1797976330.006189264] [ika1.controller_server]: Creating controller server
+[bt_navigator-21] [INFO] [1797976330.021860691] [ika1.bt_navigator]: 
+[bt_navigator-21] 	bt_navigator lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797976330.022047948] [ika1.bt_navigator]: Creating
+[controller_server-17] [INFO] [1797976330.050757060] [ika1.local_costmap.local_costmap]: 
+[controller_server-17] 	local_costmap lifecycle node launched. 
+[controller_server-17] 	Waiting on external lifecycle transitions to activate
+[controller_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-17] [INFO] [1797976330.051236162] [ika1.local_costmap.local_costmap]: Creating Costmap
+[opponent_scan_node.py-24] [INFO] [1797976330.204959518] [ika1.opponent_scan]: Opponent scan of ika1 started, opponents: ['ika2']
+[proximity_guard_node.py-25] [INFO] [1797976330.235718247] [ika1.proximity_guard]: Proximity guard started: front trigger 0.30 m, spin radius 1.45 m, reverse speed up to 0.35 m/s
+[opponent_scan_node.py-24] [WARN] [1797976330.862276484] [ika1.opponent_scan]: No pose of ika2, it is missing from the scan: Lookup would require extrapolation into the past.  Requested time 2466.464000 but the earliest data is at time 2466.925000, when looking up transform from frame [ika2/base_footprint] to frame [ika1/laser_frame]
+[controller_server-17] [INFO] [1797976331.176678012] [ika1.controller_server]: Configuring controller interface
+[controller_server-17] [INFO] [1797976331.177116961] [ika1.controller_server]: getting goal checker plugins..
+[controller_server-17] [INFO] [1797976331.177304485] [ika1.controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-17] [INFO] [1797976331.177359658] [ika1.local_costmap.local_costmap]: Configuring
+[controller_server-17] [INFO] [1797976331.193651951] [ika1.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-17] [INFO] [1797976331.202775335] [ika1.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-17] [INFO] [1797976331.217610563] [ika1.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-17] [INFO] [1797976331.217691733] [ika1.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-17] [INFO] [1797976331.220869193] [ika1.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-17] [INFO] [1797976331.235806351] [ika1.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-17] [INFO] [1797976331.237222470] [ika1.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-17] [INFO] [1797976331.237762207] [ika1.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-17] [INFO] [1797976331.240341836] [ika1.controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-17] [INFO] [1797976331.243431286] [ika1.controller_server]: Created internal controller for rotation shimming: FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-17] [INFO] [1797976331.244213107] [ika1.controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-17] [INFO] [1797976331.257577671] [ika1.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-17] [INFO] [1797976331.258394862] [ika1.controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797976331.258547374] [ika1.controller_server]: Using critic "ObstacleFootprint" (dwb_critics::ObstacleFootprintCritic)
+[controller_server-17] [INFO] [1797976331.258766612] [ika1.controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797976331.258871057] [ika1.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-17] [INFO] [1797976331.259557759] [ika1.controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797976331.259685989] [ika1.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-17] [INFO] [1797976331.260152286] [ika1.controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797976331.260259978] [ika1.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-17] [INFO] [1797976331.260722139] [ika1.controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797976331.260855610] [ika1.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-17] [INFO] [1797976331.261253849] [ika1.controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797976331.261289327] [ika1.controller_server]: Controller Server has FollowPath  controllers available.
+[controller_server-17] [INFO] [1797976331.272528241] [ika1.controller_server]: Activating
+[controller_server-17] [INFO] [1797976331.272609845] [ika1.local_costmap.local_costmap]: Activating
+[controller_server-17] [INFO] [1797976331.272632181] [ika1.local_costmap.local_costmap]: Checking transform
+[controller_server-17] [INFO] [1797976331.272851801] [ika1.local_costmap.local_costmap]: start
+[controller_server-17] [INFO] [1797976331.524275210] [ika1.controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-17] [INFO] [1797976331.524465303] [ika1.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976331.549574243] [navigation_starter]: ika1/controller_server is active.
+[smoother_server-18] [INFO] [1797976331.553539077] [ika1.smoother_server]: Configuring smoother server
+[smoother_server-18] [INFO] [1797976331.566273952] [ika1.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-18] [INFO] [1797976331.567187559] [ika1.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[smoother_server-18] [INFO] [1797976331.576531104] [ika1.smoother_server]: Activating
+[smoother_server-18] [INFO] [1797976331.576587106] [ika1.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976331.580445518] [navigation_starter]: ika1/smoother_server is active.
+[planner_server-19] [INFO] [1797976331.583684561] [ika1.planner_server]: Configuring
+[planner_server-19] [INFO] [1797976331.583757182] [ika1.global_costmap.global_costmap]: Configuring
+[planner_server-19] [INFO] [1797976331.592894881] [ika1.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-19] [INFO] [1797976331.597550457] [ika1.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-19] [INFO] [1797976331.599248324] [ika1.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-19] [INFO] [1797976331.599281547] [ika1.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-19] [INFO] [1797976331.599693845] [ika1.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-19] [INFO] [1797976331.603933169] [ika1.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-19] [INFO] [1797976331.603979328] [ika1.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-19] [INFO] [1797976331.605923817] [ika1.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-19] [INFO] [1797976331.616423552] [ika1.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 644 X 369 at 0.050000 m/pix
+[planner_server-19] [INFO] [1797976331.619829747] [ika1.planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-19] [INFO] [1797976331.619883912] [ika1.planner_server]: Configuring GridBased of type SmacPlanner2D
+[planner_server-19] [INFO] [1797976331.622415066] [ika1.planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.50, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-19] [INFO] [1797976331.622457107] [ika1.planner_server]: Planner Server has GridBased  planners available.
+[planner_server-19] [INFO] [1797976331.634413417] [ika1.planner_server]: Activating
+[planner_server-19] [INFO] [1797976331.634487433] [ika1.global_costmap.global_costmap]: Activating
+[planner_server-19] [INFO] [1797976331.634502908] [ika1.global_costmap.global_costmap]: Checking transform
+[planner_server-19] [INFO] [1797976331.634568854] [ika1.global_costmap.global_costmap]: Timed out waiting for transform from ika1/base_link to map to become available, tf error: Lookup would require extrapolation at time 2467.264000, but only time 2468.219000 is in the buffer, when looking up transform from frame [ika1/base_link] to frame [map]
+[planner_server-19] [INFO] [1797976332.134653856] [ika1.global_costmap.global_costmap]: Timed out waiting for transform from ika1/base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2467.664000 but the earliest data is at time 2468.219000, when looking up transform from frame [ika1/base_link] to frame [map]
+[planner_server-19] [INFO] [1797976332.634645570] [ika1.global_costmap.global_costmap]: Timed out waiting for transform from ika1/base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2468.165000 but the earliest data is at time 2468.219000, when looking up transform from frame [ika1/base_link] to frame [map]
+[planner_server-19] [INFO] [1797976333.134799187] [ika1.global_costmap.global_costmap]: start
+[planner_server-19] [INFO] [1797976334.186351483] [ika1.planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-19] [INFO] [1797976334.187986278] [ika1.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976334.193574585] [navigation_starter]: ika1/planner_server is active.
+[behavior_server-20] [INFO] [1797976334.201572151] [ika1.behavior_server]: Configuring
+[behavior_server-20] [INFO] [1797976334.215508150] [ika1.behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-20] [INFO] [1797976334.216617912] [ika1.behavior_server]: Configuring spin
+[behavior_server-20] [INFO] [1797976334.227228083] [ika1.behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-20] [INFO] [1797976334.228560982] [ika1.behavior_server]: Configuring backup
+[behavior_server-20] [INFO] [1797976334.235807169] [ika1.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-20] [INFO] [1797976334.236811957] [ika1.behavior_server]: Configuring drive_on_heading
+[behavior_server-20] [INFO] [1797976334.242560291] [ika1.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-20] [INFO] [1797976334.244333466] [ika1.behavior_server]: Configuring assisted_teleop
+[behavior_server-20] [INFO] [1797976334.249743394] [ika1.behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-20] [INFO] [1797976334.250470111] [ika1.behavior_server]: Configuring wait
+[behavior_server-20] [INFO] [1797976334.258518917] [ika1.behavior_server]: Activating
+[behavior_server-20] [INFO] [1797976334.258567763] [ika1.behavior_server]: Activating spin
+[behavior_server-20] [INFO] [1797976334.258580687] [ika1.behavior_server]: Activating backup
+[behavior_server-20] [INFO] [1797976334.258589849] [ika1.behavior_server]: Activating drive_on_heading
+[behavior_server-20] [INFO] [1797976334.258598755] [ika1.behavior_server]: Activating assisted_teleop
+[behavior_server-20] [INFO] [1797976334.258605904] [ika1.behavior_server]: Activating wait
+[behavior_server-20] [INFO] [1797976334.258617352] [ika1.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976334.262487326] [navigation_starter]: ika1/behavior_server is active.
+[bt_navigator-21] [INFO] [1797976334.265402466] [ika1.bt_navigator]: Configuring
+[bt_navigator-21] [INFO] [1797976334.334640341] [ika1.bt_navigator]: Activating
+[bt_navigator-21] [INFO] [1797976334.401883814] [ika1.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976334.407091945] [navigation_starter]: ika1/bt_navigator is active.
+[waypoint_follower-22] [INFO] [1797976334.410656528] [ika1.waypoint_follower]: Configuring
+[waypoint_follower-22] [INFO] [1797976334.432565289] [ika1.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-22] [INFO] [1797976334.434628121] [ika1.waypoint_follower]: Activating
+[waypoint_follower-22] [INFO] [1797976334.434701789] [ika1.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976334.440046871] [navigation_starter]: ika1/waypoint_follower is active.
+[velocity_smoother-23] [INFO] [1797976334.445156405] [ika1.velocity_smoother]: Configuring velocity smoother
+[velocity_smoother-23] [INFO] [1797976334.456795537] [ika1.velocity_smoother]: Activating
+[velocity_smoother-23] [INFO] [1797976334.456985945] [ika1.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976334.465702131] [navigation_starter]: ika1/velocity_smoother is active.
+[collision_monitor-26] [INFO] [1797976334.472616553] [ika1.collision_monitor]: Configuring
+[collision_monitor-26] [INFO] [1797976334.484556724] [collision_monitor]: [PolygonSlow]: Creating Polygon
+[collision_monitor-26] [INFO] [1797976334.488818141] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-26] [INFO] [1797976334.490008946] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-26] [INFO] [1797976334.495558870] [ika1.collision_monitor]: Activating
+[collision_monitor-26] [INFO] [1797976334.495749748] [ika1.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976334.504206122] [navigation_starter]: ika1/collision_monitor is active.
+[INFO] [controller_server-27]: process started with pid [13827]
+[INFO] [smoother_server-28]: process started with pid [13829]
+[INFO] [planner_server-29]: process started with pid [13831]
+[INFO] [behavior_server-30]: process started with pid [13833]
+[INFO] [bt_navigator-31]: process started with pid [13835]
+[INFO] [waypoint_follower-32]: process started with pid [13837]
+[INFO] [velocity_smoother-33]: process started with pid [13839]
+[INFO] [opponent_scan_node.py-34]: process started with pid [13841]
+[INFO] [proximity_guard_node.py-35]: process started with pid [13843]
+[INFO] [collision_monitor-36]: process started with pid [13845]
+[waypoint_follower-32] [INFO] [1797976334.885575109] [ika2.waypoint_follower]: 
+[waypoint_follower-32] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-32] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-32] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-32] [INFO] [1797976334.886404925] [ika2.waypoint_follower]: Creating
+[controller_server-27] [INFO] [1797976334.914287073] [ika2.controller_server]: 
+[controller_server-27] 	controller_server lifecycle node launched. 
+[controller_server-27] 	Waiting on external lifecycle transitions to activate
+[controller_server-27] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-33] [INFO] [1797976334.919730781] [ika2.velocity_smoother]: 
+[velocity_smoother-33] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-33] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-33] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-27] [INFO] [1797976334.921720573] [ika2.controller_server]: Creating controller server
+[collision_monitor-36] [INFO] [1797976335.211819131] [ika2.collision_monitor]: 
+[collision_monitor-36] 	collision_monitor lifecycle node launched. 
+[collision_monitor-36] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-36] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-31] [INFO] [1797976335.245724194] [ika2.bt_navigator]: 
+[bt_navigator-31] 	bt_navigator lifecycle node launched. 
+[bt_navigator-31] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-31] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-31] [INFO] [1797976335.245880259] [ika2.bt_navigator]: Creating
+[planner_server-29] [INFO] [1797976335.265082823] [ika2.planner_server]: 
+[planner_server-29] 	planner_server lifecycle node launched. 
+[planner_server-29] 	Waiting on external lifecycle transitions to activate
+[planner_server-29] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-29] [INFO] [1797976335.266461798] [ika2.planner_server]: Creating
+[behavior_server-30] [INFO] [1797976335.275748848] [ika2.behavior_server]: 
+[behavior_server-30] 	behavior_server lifecycle node launched. 
+[behavior_server-30] 	Waiting on external lifecycle transitions to activate
+[behavior_server-30] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-27] [INFO] [1797976335.294231256] [ika2.local_costmap.local_costmap]: 
+[controller_server-27] 	local_costmap lifecycle node launched. 
+[controller_server-27] 	Waiting on external lifecycle transitions to activate
+[controller_server-27] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-27] [INFO] [1797976335.294940705] [ika2.local_costmap.local_costmap]: Creating Costmap
+[smoother_server-28] [INFO] [1797976335.318064279] [ika2.smoother_server]: 
+[smoother_server-28] 	smoother_server lifecycle node launched. 
+[smoother_server-28] 	Waiting on external lifecycle transitions to activate
+[smoother_server-28] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-28] [INFO] [1797976335.323065839] [ika2.smoother_server]: Creating smoother server
+[planner_server-29] [INFO] [1797976335.360673470] [ika2.global_costmap.global_costmap]: 
+[planner_server-29] 	global_costmap lifecycle node launched. 
+[planner_server-29] 	Waiting on external lifecycle transitions to activate
+[planner_server-29] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-29] [INFO] [1797976335.361468880] [ika2.global_costmap.global_costmap]: Creating Costmap
+[opponent_scan_node.py-34] [INFO] [1797976335.423921701] [ika2.opponent_scan]: Opponent scan of ika2 started, opponents: ['ika1']
+[controller_server-27] [INFO] [1797976335.539190926] [ika2.controller_server]: Configuring controller interface
+[controller_server-27] [INFO] [1797976335.540194290] [ika2.controller_server]: getting goal checker plugins..
+[controller_server-27] [INFO] [1797976335.541545247] [ika2.controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-27] [INFO] [1797976335.542502305] [ika2.local_costmap.local_costmap]: Configuring
+[proximity_guard_node.py-35] [INFO] [1797976335.615872628] [ika2.proximity_guard]: Proximity guard started: front trigger 0.30 m, spin radius 1.45 m, reverse speed up to 0.35 m/s
+[controller_server-27] [INFO] [1797976335.622432731] [ika2.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-27] [INFO] [1797976335.648738985] [ika2.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-27] [INFO] [1797976335.695989870] [ika2.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-27] [INFO] [1797976335.696065044] [ika2.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-27] [INFO] [1797976335.699053953] [ika2.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-27] [INFO] [1797976336.083769831] [ika2.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-27] [INFO] [1797976336.084741643] [ika2.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-27] [INFO] [1797976336.085062341] [ika2.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-27] [INFO] [1797976336.089601429] [ika2.controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-27] [INFO] [1797976336.096541256] [ika2.controller_server]: Created internal controller for rotation shimming: FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-27] [INFO] [1797976336.099830770] [ika2.controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-27] [INFO] [1797976336.121958147] [ika2.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-27] [INFO] [1797976336.123560131] [ika2.controller_server]: Critic plugin initialized
+[controller_server-27] [INFO] [1797976336.123640110] [ika2.controller_server]: Using critic "ObstacleFootprint" (dwb_critics::ObstacleFootprintCritic)
+[controller_server-27] [INFO] [1797976336.123721244] [ika2.controller_server]: Critic plugin initialized
+[controller_server-27] [INFO] [1797976336.123765437] [ika2.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-27] [INFO] [1797976336.124050000] [ika2.controller_server]: Critic plugin initialized
+[controller_server-27] [INFO] [1797976336.124093663] [ika2.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-27] [INFO] [1797976336.124334380] [ika2.controller_server]: Critic plugin initialized
+[controller_server-27] [INFO] [1797976336.124376035] [ika2.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-27] [INFO] [1797976336.124577968] [ika2.controller_server]: Critic plugin initialized
+[controller_server-27] [INFO] [1797976336.124621511] [ika2.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-27] [INFO] [1797976336.124841235] [ika2.controller_server]: Critic plugin initialized
+[controller_server-27] [INFO] [1797976336.124859331] [ika2.controller_server]: Controller Server has FollowPath  controllers available.
+[controller_server-27] [INFO] [1797976336.148655773] [ika2.controller_server]: Activating
+[controller_server-27] [INFO] [1797976336.148728487] [ika2.local_costmap.local_costmap]: Activating
+[controller_server-27] [INFO] [1797976336.148742875] [ika2.local_costmap.local_costmap]: Checking transform
+[controller_server-27] [INFO] [1797976336.148769754] [ika2.local_costmap.local_costmap]: Timed out waiting for transform from ika2/base_link to ika2/odom to become available, tf error: Invalid frame ID "ika2/base_link" passed to canTransform argument source_frame - frame does not exist
+[opponent_scan_node.py-34] [WARN] [1797976336.185852134] [ika2.opponent_scan]: No pose of ika1, it is missing from the scan: Lookup would require extrapolation at time 2471.062000, but only time 2472.026000 is in the buffer, when looking up transform from frame [ika1/base_footprint] to frame [ika2/laser_frame]
+[controller_server-27] [INFO] [1797976336.649185561] [ika2.local_costmap.local_costmap]: start
+[controller_server-27] [INFO] [1797976336.901900554] [ika2.controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-27] [INFO] [1797976336.902017387] [ika2.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976336.909061363] [navigation_starter]: ika2/controller_server is active.
+[smoother_server-28] [INFO] [1797976336.916013204] [ika2.smoother_server]: Configuring smoother server
+[smoother_server-28] [INFO] [1797976336.946321193] [ika2.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-28] [INFO] [1797976336.948066143] [ika2.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[smoother_server-28] [INFO] [1797976336.961791568] [ika2.smoother_server]: Activating
+[smoother_server-28] [INFO] [1797976336.961866863] [ika2.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976336.968159924] [navigation_starter]: ika2/smoother_server is active.
+[planner_server-29] [INFO] [1797976336.974019093] [ika2.planner_server]: Configuring
+[planner_server-29] [INFO] [1797976336.974113271] [ika2.global_costmap.global_costmap]: Configuring
+[planner_server-29] [INFO] [1797976336.986248696] [ika2.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-29] [INFO] [1797976336.989607348] [ika2.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-29] [INFO] [1797976336.991850838] [ika2.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-29] [INFO] [1797976336.991910736] [ika2.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-29] [INFO] [1797976336.992760232] [ika2.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-29] [INFO] [1797976336.997690222] [ika2.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-29] [INFO] [1797976336.997749754] [ika2.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-29] [INFO] [1797976336.999999080] [ika2.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-29] [INFO] [1797976337.012915671] [ika2.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 644 X 369 at 0.050000 m/pix
+[planner_server-29] [INFO] [1797976337.016432110] [ika2.planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-29] [INFO] [1797976337.016477574] [ika2.planner_server]: Configuring GridBased of type SmacPlanner2D
+[planner_server-29] [INFO] [1797976337.020668801] [ika2.planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.50, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-29] [INFO] [1797976337.020721275] [ika2.planner_server]: Planner Server has GridBased  planners available.
+[planner_server-29] [INFO] [1797976337.033255627] [ika2.planner_server]: Activating
+[planner_server-29] [INFO] [1797976337.033316129] [ika2.global_costmap.global_costmap]: Activating
+[planner_server-29] [INFO] [1797976337.033327178] [ika2.global_costmap.global_costmap]: Checking transform
+[planner_server-29] [INFO] [1797976337.033349652] [ika2.global_costmap.global_costmap]: Timed out waiting for transform from ika2/base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-29] [INFO] [1797976337.533532449] [ika2.global_costmap.global_costmap]: Timed out waiting for transform from ika2/base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2472.364000 but the earliest data is at time 2472.926000, when looking up transform from frame [ika2/base_link] to frame [map]
+[planner_server-29] [INFO] [1797976338.033476292] [ika2.global_costmap.global_costmap]: Timed out waiting for transform from ika2/base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2472.864000 but the earliest data is at time 2472.926000, when looking up transform from frame [ika2/base_link] to frame [map]
+[planner_server-29] [INFO] [1797976338.533730421] [ika2.global_costmap.global_costmap]: start
+[planner_server-29] [INFO] [1797976339.586430730] [ika2.planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-29] [INFO] [1797976339.590315492] [ika2.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.596833531] [navigation_starter]: ika2/planner_server is active.
+[behavior_server-30] [INFO] [1797976339.602695491] [ika2.behavior_server]: Configuring
+[behavior_server-30] [INFO] [1797976339.631228767] [ika2.behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-30] [INFO] [1797976339.632869986] [ika2.behavior_server]: Configuring spin
+[behavior_server-30] [INFO] [1797976339.647455772] [ika2.behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-30] [INFO] [1797976339.648864399] [ika2.behavior_server]: Configuring backup
+[behavior_server-30] [INFO] [1797976339.658588642] [ika2.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-30] [INFO] [1797976339.660468977] [ika2.behavior_server]: Configuring drive_on_heading
+[behavior_server-30] [INFO] [1797976339.672308711] [ika2.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-30] [INFO] [1797976339.675356689] [ika2.behavior_server]: Configuring assisted_teleop
+[behavior_server-30] [INFO] [1797976339.695249852] [ika2.behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-30] [INFO] [1797976339.696882929] [ika2.behavior_server]: Configuring wait
+[behavior_server-30] [INFO] [1797976339.713882385] [ika2.behavior_server]: Activating
+[behavior_server-30] [INFO] [1797976339.713955602] [ika2.behavior_server]: Activating spin
+[behavior_server-30] [INFO] [1797976339.713984889] [ika2.behavior_server]: Activating backup
+[behavior_server-30] [INFO] [1797976339.714007467] [ika2.behavior_server]: Activating drive_on_heading
+[behavior_server-30] [INFO] [1797976339.714029430] [ika2.behavior_server]: Activating assisted_teleop
+[behavior_server-30] [INFO] [1797976339.714048619] [ika2.behavior_server]: Activating wait
+[behavior_server-30] [INFO] [1797976339.714073782] [ika2.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.721634422] [navigation_starter]: ika2/behavior_server is active.
+[bt_navigator-31] [INFO] [1797976339.731367867] [ika2.bt_navigator]: Configuring
+[rviz2-15] [INFO] [1797976339.783422473] [rviz2]: Message Filter dropping message: frame 'ika2/laser_frame' at time 2464.625 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-31] [INFO] [1797976339.823162983] [ika2.bt_navigator]: Activating
+[bt_navigator-31] [INFO] [1797976339.895069441] [ika2.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.899668330] [navigation_starter]: ika2/bt_navigator is active.
+[waypoint_follower-32] [INFO] [1797976339.906172059] [ika2.waypoint_follower]: Configuring
+[waypoint_follower-32] [INFO] [1797976339.920872636] [ika2.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-32] [INFO] [1797976339.924322378] [ika2.waypoint_follower]: Activating
+[waypoint_follower-32] [INFO] [1797976339.924357881] [ika2.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.928635213] [navigation_starter]: ika2/waypoint_follower is active.
+[velocity_smoother-33] [INFO] [1797976339.933796584] [ika2.velocity_smoother]: Configuring velocity smoother
+[velocity_smoother-33] [INFO] [1797976339.941357918] [ika2.velocity_smoother]: Activating
+[velocity_smoother-33] [INFO] [1797976339.941548741] [ika2.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.950555633] [navigation_starter]: ika2/velocity_smoother is active.
+[collision_monitor-36] [INFO] [1797976339.958378894] [ika2.collision_monitor]: Configuring
+[collision_monitor-36] [INFO] [1797976339.971943050] [collision_monitor]: [PolygonSlow]: Creating Polygon
+[collision_monitor-36] [INFO] [1797976339.974327351] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-36] [INFO] [1797976339.977192140] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-36] [INFO] [1797976339.986373134] [ika2.collision_monitor]: Activating
+[collision_monitor-36] [INFO] [1797976339.986486376] [ika2.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.992931964] [navigation_starter]: ika2/collision_monitor is active.
+[lifecycle_starter_node.py-16] [INFO] [1797976339.993391905] [navigation_starter]: >>> Navigation is ready, the race manager can be started. <<<
+[INFO] [lifecycle_starter_node.py-16]: process has finished cleanly [pid 13601]
+[bt_navigator-21] [INFO] [1797976350.679895108] [ika1.bt_navigator]: Begin navigating from current location through 1 poses to (2.00, 6.80)
+[bt_navigator-31] [INFO] [1797976350.680444561] [ika2.bt_navigator]: Begin navigating from current location through 1 poses to (2.00, 6.80)
+[controller_server-17] [INFO] [1797976350.743286427] [ika1.controller_server]: Received a goal, begin computing control effort.
+[controller_server-17] [WARN] [1797976350.743426032] [ika1.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-27] [INFO] [1797976350.743385294] [ika2.controller_server]: Received a goal, begin computing control effort.
+[controller_server-27] [WARN] [1797976350.743480383] [ika2.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-27] [WARN] [1797976350.816196285] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976350.833343661] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976350.870453506] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976350.907402354] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976353.810144293] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[planner_server-29] [WARN] [1797976353.814981289] [ika2.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976353.845075755] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976353.845104053] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [ERROR] [1797976353.876702248] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2488.265000 but the latest data is at time 2488.264000, when looking up transform from frame [map] to frame [ika2/base_link]
+[controller_server-27] 
+[controller_server-17] [ERROR] [1797976353.877056516] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2488.265000 but the latest data is at time 2488.261000, when looking up transform from frame [map] to frame [ika1/base_link]
+[controller_server-17] 
+[controller_server-27] [WARN] [1797976353.908129213] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976353.913303331] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976356.891075905] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[planner_server-29] [WARN] [1797976356.901457549] [ika2.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976356.945060770] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976356.945109336] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [ERROR] [1797976357.047655028] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2491.365000 but the latest data is at time 2491.364000, when looking up transform from frame [map] to frame [ika2/base_link]
+[controller_server-27] 
+[controller_server-27] [WARN] [1797976357.081773824] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976359.995057616] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976360.031854374] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976360.063328478] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976360.100421308] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [ERROR] [1797976360.123729580] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2494.365000 but the latest data is at time 2494.364000, when looking up transform from frame [map] to frame [ika2/base_link]
+[controller_server-27] 
+[controller_server-27] [WARN] [1797976360.171855885] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976362.796209391] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976363.038019271] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976363.095094791] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976363.121976483] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976363.236286419] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976363.243087302] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976366.116262960] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976366.143172562] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976366.186365229] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976366.221533657] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976366.259267729] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976366.296250011] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976366.335758413] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976369.189249526] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[planner_server-29] [WARN] [1797976369.225340275] [ika2.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976369.243181196] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976369.286537316] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976369.338756611] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976369.374547609] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976369.410719990] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976369.427708751] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976369.445871712] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976372.266804221] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976372.293252054] [ika1.controller_server]: Passing new path to controller.
+[planner_server-29] [WARN] [1797976372.303543252] [ika2.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-27] [INFO] [1797976372.327780536] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976372.389404733] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976372.391637567] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976372.415019012] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976375.340972590] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976375.393290374] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976375.427806508] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976375.459359754] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976375.494412761] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [ERROR] [1797976375.520017133] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2509.365000 but the latest data is at time 2509.364000, when looking up transform from frame [map] to frame [ika2/base_link]
+[controller_server-27] 
+[controller_server-27] [WARN] [1797976375.566123940] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976378.424617955] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976378.443175135] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [ERROR] [1797976378.494785693] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2512.265000 but the latest data is at time 2512.264000, when looking up transform from frame [map] to frame [ika1/base_link]
+[controller_server-17] 
+[controller_server-27] [INFO] [1797976378.516186777] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976378.535956238] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976378.575034788] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976378.614976456] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976378.632465000] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976378.651320961] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976381.543163009] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976381.582547714] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976381.686665098] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976384.593196410] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [ERROR] [1797976384.624312010] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2518.265000 but the latest data is at time 2518.261000, when looking up transform from frame [map] to frame [ika1/base_link]
+[controller_server-17] 
+[controller_server-27] [INFO] [1797976384.636825327] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976384.649062304] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976384.776070103] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976387.693169424] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976387.726154967] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [ERROR] [1797976387.795184600] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2521.365000 but the latest data is at time 2521.364000, when looking up transform from frame [map] to frame [ika1/base_link]
+[controller_server-17] 
+[controller_server-17] [WARN] [1797976387.826255440] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976387.840585151] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976390.726345515] [ika1.controller_server]: Passing new path to controller.
+[planner_server-29] [WARN] [1797976390.749270730] [ika2.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [WARN] [1797976390.777716028] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976390.790663040] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976390.885021934] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976390.910053095] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976393.776329750] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976393.840732159] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976393.877777275] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976393.976484502] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976396.786727362] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976396.827867312] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976396.876567623] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976396.909836942] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976396.934961004] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976397.021189551] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976399.835273217] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976399.877861143] [ika1.controller_server]: Passing new path to controller.
+[planner_server-29] [WARN] [1797976399.916736561] [ika2.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [WARN] [1797976399.942320016] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976399.971267379] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976400.053707224] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976400.081691791] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-19] [WARN] [1797976402.875962090] [ika1.planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-17] [INFO] [1797976402.927865674] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976402.995890501] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976403.021270659] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976403.116925094] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976403.154092827] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976403.191822502] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976403.226475815] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976405.977863564] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976406.068461030] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976406.071275399] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976406.092728880] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976406.171860557] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976408.977876022] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976409.067438873] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976409.071940919] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976409.115283883] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976409.140874594] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976409.153606827] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [WARN] [1797976409.189820954] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976412.027859543] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976412.113922126] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976412.121945067] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976412.138858460] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976412.221973240] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976415.077867273] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976415.172066210] [ika2.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976415.198159083] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [ERROR] [1797976415.243812649] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 2548.265000 but the latest data is at time 2548.264000, when looking up transform from frame [map] to frame [ika2/base_link]
+[controller_server-27] 
+[controller_server-27] [WARN] [1797976415.287934266] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976418.098251781] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976418.188023428] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976418.252688055] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976418.291427890] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976421.098263142] [ika1.controller_server]: Passing new path to controller.
+[controller_server-17] [WARN] [1797976421.211273916] [ika1.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [INFO] [1797976421.238168302] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976421.302706834] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976424.161348102] [ika1.controller_server]: Passing new path to controller.
+[controller_server-27] [INFO] [1797976424.288027879] [ika2.controller_server]: Passing new path to controller.
+[controller_server-27] [WARN] [1797976424.364261817] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976424.402439196] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-27] [WARN] [1797976424.440047278] [ika2.controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-17] [INFO] [1797976424.648539231] [ika1.controller_server]: Reached the goal!
+[bt_navigator-21] [INFO] [1797976424.680455245] [ika1.bt_navigator]: Goal succeeded
+[controller_server-27] [INFO] [1797976425.788022554] [ika2.controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-27] [INFO] [1797976425.788113934] [ika2.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-31] [INFO] [1797976425.788595659] [ika2.bt_navigator]: [navigate_through_poses] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-31] [INFO] [1797976425.788965020] [ika2.bt_navigator]: Goal canceled

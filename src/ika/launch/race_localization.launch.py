@@ -14,21 +14,14 @@ import os
 import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, TimerAction
+from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
 PACKAGE_NAME = 'ika'
 
-# The lifecycle managers start a few seconds after the nodes they manage. Otherwise Fast
-# DDS may drop the answer of a lifecycle service call and the bringup hangs for good
-# (same reason as in race_navigation.launch.py).
-LIFECYCLE_MANAGER_DELAY = 5.0
 
-
-def delayed(node):
-    return TimerAction(period=LIFECYCLE_MANAGER_DELAY, actions=[node])
 
 
 def launch_setup(context, *args, **kwargs):
@@ -50,14 +43,8 @@ def launch_setup(context, *args, **kwargs):
             'yaml_filename': os.path.join(pkg_share, 'maps', race['map']),
         }],
     )
-    map_lifecycle = Node(
-        package='nav2_lifecycle_manager',
-        executable='lifecycle_manager',
-        name='lifecycle_manager_map',
-        output='screen',
-        parameters=[{'use_sim_time': True, 'autostart': True, 'node_names': ['map_server']}],
-    )
-    actions = [map_server, delayed(map_lifecycle)]
+    actions = [map_server]
+    lifecycle_nodes = ['map_server']
 
     for robot in race['robots']:
         name = robot['name']
@@ -89,17 +76,19 @@ def launch_setup(context, *args, **kwargs):
             output='screen',
             parameters=[amcl_params],
         ))
-        # One lifecycle manager per robot: the bond between the manager and the node
-        # uses the plain node name, so both must be in the same namespace
-        actions.append(delayed(Node(
-            package='nav2_lifecycle_manager',
-            executable='lifecycle_manager',
-            name='lifecycle_manager_localization',
-            namespace=name,
-            output='screen',
-            parameters=[{'use_sim_time': True, 'autostart': True, 'node_names': ['amcl']}],
-        )))
+        lifecycle_nodes.append(f'{name}/amcl')
 
+    # Activates the nodes one after another (see lifecycle_starter_node.py)
+    actions.append(Node(
+        package=PACKAGE_NAME,
+        executable='lifecycle_starter_node.py',
+        name='localization_starter',
+        output='screen',
+        parameters=[{
+            'node_names': lifecycle_nodes,
+            'ready_message': 'Map and localization are ready.',
+        }],
+    ))
     return actions
 
 

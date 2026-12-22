@@ -51,13 +51,9 @@ STANDINGS_PERIOD = 10.0  # [s]
 LEAD_HYSTERESIS = 0.5    # [m] the new leader must be this far ahead
 
 
-def crossed_finish_line(x, y, line):
-    """True when a robot center (x, y) is past the finish line.
-
-    The line runs across the finish corridor at y = line['y'] between x_min and x_max;
-    the robots drive toward -y, and the corridor beyond the line is a dead end.
-    """
-    return y <= line['y'] and line['x_min'] <= x <= line['x_max']
+def crossed_finish_line(x, y, area):
+    """True when a robot center (x, y) is inside the finish area of race.yaml."""
+    return area['x_min'] <= x <= area['x_max'] and area['y_min'] <= y <= area['y_max']
 
 
 def track_progress(x, y, centerline):
@@ -135,8 +131,8 @@ class RaceManager(Node):
         self.countdown = self.declare_parameter('countdown', 3.0).value
         # Side by side, both robots head for the same lane at once and block each other.
         # They are released one after another in a random order, this many seconds apart.
-        self.start_interval = self.declare_parameter('start_interval', 2.0).value
-        self.random_speed = self.declare_parameter('random_speed', True).value
+        self.start_interval = self.declare_parameter('start_interval', 0.0).value
+        self.random_speed = self.declare_parameter('random_speed', False).value
         self.speed_min = self.declare_parameter('speed_min_percent', 65.0).value
         self.speed_max = self.declare_parameter('speed_max_percent', 100.0).value
         # Overtaking: the follower must be at least this much faster [%] and at most
