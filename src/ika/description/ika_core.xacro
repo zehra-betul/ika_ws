@@ -96,4 +96,34 @@
         <origin xyz="${chassis_length/2} 0 ${chassis_height/2}" rpy="0 0 0"/>
     </joint>
 
+    <!-- Publishes front_camera/image_raw and front_camera/camera_info -->
+    <gazebo reference="front_camera_link">
+        <sensor name="front_camera" type="camera">
+            <!-- On the front face of the camera box, so the camera does not see its inside -->
+            <pose>0.03 0 0 0 0 0</pose>
+            <always_on>true</always_on>
+            <visualize>false</visualize>
+            <update_rate>10</update_rate>
+            <camera>
+                <horizontal_fov>1.2</horizontal_fov>
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.05</near>
+                    <far>30.0</far>
+                </clip>
+            </camera>
+            <plugin name="front_camera_controller" filename="libgazebo_ros_camera.so">
+                <ros>
+                    <xacro:plugin_namespace/>
+                </ros>
+                <camera_name>front_camera</camera_name>
+                <frame_name>${frame_prefix}front_camera_link</frame_name>
+            </plugin>
+        </sensor>
+    </gazebo>
+
 </robot>

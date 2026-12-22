@@ -198,6 +198,19 @@ def robot_nodes(robot_name, params_file, race_robots):
             }],
             remappings=[('scan', 'scan_with_opponents')],
         ),
+        # Reports the stop signs at the finish to the race manager
+        Node(
+            package=PACKAGE_NAME,
+            executable='stop_sign_node.py',
+            name='stop_sign',
+            namespace=robot_name,
+            output='screen',
+            parameters=[{
+                'use_sim_time': True,
+                'stop_robot': False,
+                'detect_distance': 6.0,
+            }],
+        ),
         # Safety layer: cmd_vel_guarded -> footprint approach check -> cmd_vel
         nav2_node('nav2_collision_monitor', 'collision_monitor'),
 

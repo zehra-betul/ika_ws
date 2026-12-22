@@ -36,6 +36,7 @@ from nav2_msgs.msg import SpeedLimit
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.time import Time
+from std_msgs.msg import Bool, Float32
 from tf2_ros import TransformException
 from tf2_ros.buffer import Buffer
 from tf2_ros.transform_listener import TransformListener
@@ -98,8 +99,10 @@ class Racer:
         self.progress = 0.0
         self.finish_time = None   # seconds after GO
         self.place = None
+        self.sign_seen = False    # the camera sees a stop sign right now
+        self.sign_distance = math.inf  # [m] from the camera
         self.reached_goal = False
-        self.stopped = False      # stopped after the line (not the winner)
+        self.stopped = False      # stopped at the finish (not the winner)
         self.retries = 0
         self.dnf_reason = None
 
@@ -145,6 +148,11 @@ class RaceManager(Node):
         self.yield_percent = self.declare_parameter('yield_percent', 50.0).value
         self.max_retries = self.declare_parameter('max_retries', 5).value
         self.race_timeout = self.declare_parameter('race_timeout', 600.0).value
+        # A stop sign only counts on the last finish_zone meters of the track
+        self.finish_zone = self.declare_parameter('finish_zone', 10.0).value
+        # The winner drives closer to the sign to leave room for the next robot and stops
+        # when its camera measures this distance [m]
+        self.winner_stop_distance = self.declare_parameter('winner_stop_distance', 3.2).value
 
         with open(race_config) as f:
             race = yaml.safe_load(f)
@@ -165,6 +173,12 @@ class RaceManager(Node):
             client = ActionClient(self, NavigateThroughPoses, f'/{name}/navigate_through_poses')
             self.racers.append(Racer(name, client))
             self.speed_pubs[name] = self.create_publisher(SpeedLimit, f'/{name}/speed_limit', 10)
+            self.create_subscription(
+                Bool, f'/{name}/stop_sign_detected',
+                lambda msg, racer=self.racers[-1]: setattr(racer, 'sign_seen', msg.data), 10)
+            self.create_subscription(
+                Float32, f'/{name}/stop_sign_distance',
+                lambda msg, racer=self.racers[-1]: setattr(racer, 'sign_distance', msg.data), 10)
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -365,6 +379,7 @@ class RaceManager(Node):
                     racer.progress = track_progress(*position, self.centerline)
 
         self.check_finish()
+        self.stop_winner_at_sign()
         self.report_lead_changes()
         self.check_overtakes()
 
@@ -379,16 +394,31 @@ class RaceManager(Node):
                     racer.dnf_reason = 'race timeout'
                     self.stop(racer)
 
-        if all(r.place is not None or r.dnf_reason for r in self.racers):
+        # The winner is still driving after its finish, wait until it stands at the sign
+        if all(r.dnf_reason or (r.place is not None and (r.stopped or r.reached_goal))
+               for r in self.racers):
             self.print_result()
             self.state = DONE
             self.state_since = self.get_clock().now()
+
+    def sees_finish(self, racer):
+        """True when the camera sees the stop signs at the end of the track."""
+        if not self.centerline:
+            return racer.sign_seen
+        track_length = sum(math.dist(a, b) for a, b in zip(self.centerline, self.centerline[1:]))
+        return racer.sign_seen and racer.progress >= track_length - self.finish_zone
 
     def check_finish(self):
         for racer in self.racers:
             if not racer.racing or racer.position is None:
                 continue
-            if not crossed_finish_line(*racer.position, self.finish_line):
+            # The camera decides; the finish area is only the backup for a missed sign
+            if self.sees_finish(racer):
+                self.get_logger().info(f'{racer.name} sees the stop sign.')
+            elif crossed_finish_line(*racer.position, self.finish_line):
+                self.get_logger().warn(
+                    f'{racer.name} is in the finish area, but its camera missed the stop sign.')
+            else:
                 continue
 
             racer.finish_time = self.race_time()
@@ -399,7 +429,16 @@ class RaceManager(Node):
             else:
                 self.get_logger().info(
                     f'{racer.name} finishes {racer.place}. in {racer.finish_time:.1f} s, '
-                    'stopping it behind the line.')
+                    'stopping it.')
+                self.stop(racer)
+
+    def stop_winner_at_sign(self):
+        for racer in self.racers:
+            if racer.place != 1 or racer.stopped or racer.reached_goal:
+                continue
+            if racer.sign_distance <= self.winner_stop_distance:
+                self.get_logger().info(
+                    f'{racer.name}: stop sign {racer.sign_distance:.1f} m ahead, stopping it.')
                 self.stop(racer)
 
     def report_lead_changes(self):

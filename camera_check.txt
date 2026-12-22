@@ -1,0 +1,22 @@
+== NODE LOG
+[INFO] [stop_sign_node.py-26]: process started with pid [16201]
+[stop_sign_node.py-26] [INFO] [1797977891.614248814] [ika1.stop_sign]: Stop sign node started, detects signs up to 5.0 m
+[INFO] [stop_sign_node.py-37]: process started with pid [16451]
+[stop_sign_node.py-37] [INFO] [1797977896.683240890] [ika2.stop_sign]: Stop sign node started, detects signs up to 5.0 m
+== TOPICS
+/ika1/front_camera/camera_info
+/ika1/front_camera/image_raw
+/ika1/stop_sign_detected
+/ika2/front_camera/camera_info
+/ika2/front_camera/image_raw
+/ika2/stop_sign_detected
+== CAMERA INFO
+== XACRO
+== JOINT
+/work/src/ika/description/ika_core.xacro:93:    <joint name="front_camera_joint" type="fixed">
+/work/src/ika/description/ika_core.xacro-94-        <parent link="base_link"/>  
+/work/src/ika/description/ika_core.xacro-95-        <child link="front_camera_link"/>
+/work/src/ika/description/ika_core.xacro-96-        <origin xyz="${chassis_length/2} 0 ${chassis_height/2}" rpy="0 0 0"/>
+/work/src/ika/description/ika_core.xacro-97-    </joint>
+/work/src/ika/description/ika_core.xacro-98-
+/work/src/ika/description/ika_core.xacro-99-</robot>

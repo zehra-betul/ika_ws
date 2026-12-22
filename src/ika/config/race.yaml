@@ -22,9 +22,10 @@ robots:
     start: {x: -2.5, y: 6.4, yaw: 3.1416}
 
 finish:
-  # A robot has finished when its center is inside this area in front of the stop signs
-  # (x = 0). The winner drives on to the goal, so the next robot has room behind it.
-  line: {x_min: 0.0, x_max: 6.0, y_min: 4.7, y_max: 8.9}
+  # A robot has finished when its camera sees the stop signs (x = 0) about 5 m ahead.
+  # This area is only the backup in case the camera misses them. The winner drives on
+  # to the goal in front of the signs, so the next robot has room behind it.
+  line: {x_min: 0.0, x_max: 5.0, y_min: 4.7, y_max: 8.9}
   goal: {x: 2.0, y: 6.8, yaw: 3.1416}
 
 # Track centerline from the start to the finish goal. The race manager projects the
