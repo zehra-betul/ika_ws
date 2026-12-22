@@ -12,8 +12,9 @@ class StopSignNode(Node):
     def __init__(self):
         super().__init__('stop_sign_node')
 
-        self.declare_parameter('image_topic', '/front_camera/image_raw')
-        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+        # Relative topics, so the node also works inside a robot namespace
+        self.declare_parameter('image_topic', 'front_camera/image_raw')
+        self.declare_parameter('cmd_vel_topic', 'cmd_vel')
         # Red area ratio at which the vehicle stops (tuned by hand in simulation)
         self.declare_parameter('min_area_ratio', 0.029)
         self.declare_parameter('required_frames', 3)
@@ -26,7 +27,7 @@ class StopSignNode(Node):
         self.image_sub = self.create_subscription(
             Image, image_topic, self.image_callback, 10)
         self.cmd_pub = self.create_publisher(Twist, cmd_vel_topic, 10)
-        self.detected_pub = self.create_publisher(Bool, '/stop_sign_detected', 10)
+        self.detected_pub = self.create_publisher(Bool, 'stop_sign_detected', 10)
 
         # Publish zero velocity at 20 Hz once the sign has been confirmed
         self.stop_timer = self.create_timer(0.05, self.stop_callback)
